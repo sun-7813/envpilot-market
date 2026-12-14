@@ -1,5 +1,5 @@
 {
-  "generation": 1,
+  "generation": 2,
   "releases": [
     {
       "id": "io.github.sun-7813.http-codes",
@@ -32,7 +32,12 @@
       "origins": [],
       "name": "HTTP 状态码速查",
       "description": "16 条 HTTP 状态码与排查提示。"
-    },
+    }
+  ],
+  "withdrawn": [
+    "86939f1f231246f3d31ec388ca981d28c74e7f56f4e56fd074b1e1702e9e8aa9"
+  ],
+  "retired": [
     {
       "id": "io.github.sun-7813.http-codes",
       "version": "0.9.0",
@@ -49,6 +54,5 @@
       "name": "HTTP 状态码速查",
       "description": "16 条 HTTP 状态码与排查提示。"
     }
-  ],
-  "withdrawn": []
+  ]
 }
