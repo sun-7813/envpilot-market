@@ -1,0 +1,66 @@
+{
+  "kind": "envpilot.tool",
+  "format": 1,
+  "id": "io.github.sun-7813.http-codes",
+  "name": "HTTP 状态码速查",
+  "version": "1.1.0",
+  "runtime": "web",
+  "sdkMajor": 1,
+  "entry": "index.html",
+  "permissions": [
+    {
+      "capability": "sources.read",
+      "purpose": "读取包内 HTTP 状态码表",
+      "origins": []
+    },
+    {
+      "capability": "views.register",
+      "purpose": "在工具页显示速查表",
+      "origins": []
+    },
+    {
+      "capability": "contracts.publish",
+      "purpose": "向其他插件公开本表标题",
+      "origins": []
+    }
+  ],
+  "business": {
+    "sources": [
+      {
+        "id": "codes",
+        "name": "状态码",
+        "file": "data/resources.json"
+      }
+    ],
+    "views": [
+      {
+        "id": "reference",
+        "name": "HTTP 状态码速查",
+        "group": "开发参考",
+        "source": "codes",
+        "slot": "page",
+        "multiple": false,
+        "containers": [
+          "tab",
+          "window"
+        ],
+        "columns": [
+          "状态码",
+          "含义",
+          "排查提示"
+        ]
+      }
+    ]
+  },
+  "collaboration": {
+    "exports": [
+      {
+        "name": "title",
+        "version": 1,
+        "text": "HTTP 状态码速查",
+        "signal": false
+      }
+    ],
+    "workflows": []
+  }
+}
