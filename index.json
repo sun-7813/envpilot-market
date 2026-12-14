@@ -1,0 +1,54 @@
+{
+  "generation": 1,
+  "releases": [
+    {
+      "id": "io.github.sun-7813.http-codes",
+      "version": "1.1.0",
+      "digest": "d06e3bd6acae3d4e98e967a933e286ccc2cb5919f7c9c8501f0a5dc533f5e683",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "97745922398bad20e04c097e072f9e30b29f2fc9",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "http-1.1.0.epp",
+      "origins": [],
+      "name": "HTTP 状态码速查",
+      "description": "23 条 HTTP 状态码与排查提示，可选公开目录标题。"
+    },
+    {
+      "id": "io.github.sun-7813.http-codes",
+      "version": "1.0.0",
+      "digest": "22cbcd3e04f1ebe0849d5c322d7e044c23199b4a882cbdc8c5407ebc17df0d52",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "97745922398bad20e04c097e072f9e30b29f2fc9",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "http-1.0.0.epp",
+      "origins": [],
+      "name": "HTTP 状态码速查",
+      "description": "16 条 HTTP 状态码与排查提示。"
+    },
+    {
+      "id": "io.github.sun-7813.http-codes",
+      "version": "0.9.0",
+      "digest": "86939f1f231246f3d31ec388ca981d28c74e7f56f4e56fd074b1e1702e9e8aa9",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "97745922398bad20e04c097e072f9e30b29f2fc9",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "http-0.9.0.epp",
+      "origins": [],
+      "name": "HTTP 状态码速查",
+      "description": "16 条 HTTP 状态码与排查提示。"
+    }
+  ],
+  "withdrawn": []
+}
