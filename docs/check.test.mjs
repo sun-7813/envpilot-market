@@ -24,3 +24,28 @@ test('release page pins a matching package', () => {
   assert.ok(doc.includes(release.digest))
   assert.equal(createHash('sha256').update(readFileSync('packages/' + release.asset)).digest('hex'), release.digest)
 })
+
+test('SDK snapshot covers Web namespaces, Rust signatures and error cases', () => {
+  const page = name => readFileSync('docs/sdk/v1/' + name + '.md', 'utf8')
+  const web = page('web')
+  const access = page('access')
+  const sections = [...web.matchAll(/^## ep\.(\w+)/gm)]
+  assert.equal(sections.length, 11)
+  for (const [,name] of sections) assert.ok(access.includes('{#' + name + '}'), name)
+  assert.equal(web.match(/^  \w+\(/gm).length, 75)
+  assert.equal(page('rust').match(/^pub (?:async |const )?fn /gm).length, 79)
+  const types = page('types')
+  const codes = [...types.matchAll(/'([A-Z_]+)'/g)]
+  assert.equal(codes.length, 10)
+  for (const [,code] of codes) assert.ok(types.includes(String.fromCharCode(96) + code + String.fromCharCode(96)))
+})
+
+test('tutorial JSON and JavaScript snippets parse', () => {
+  for (const name of ['web','download','native','services','business','collaboration']) {
+    const text = readFileSync('docs/tutorials/' + name + '.md','utf8')
+    for (const [,lang,body] of text.matchAll(/~~~(json|js)\r?\n([\s\S]*?)~~~/g)) {
+      if (lang === 'json') JSON.parse(body)
+      else new Function(body)
+    }
+  }
+})
