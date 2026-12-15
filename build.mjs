@@ -17,7 +17,9 @@ const packages = readdirSync('source').sort().map(version => ({
 for (const id of readdirSync('software').sort()) {
   for (const version of readdirSync('software/' + id).sort()) {
     packages.push({folder: 'software/' + id + '/' + version, asset: id + '-' + version,
-      files: existsSync('software/' + id + '/' + version + '/ui/bundle.nshc')
+      files: existsSync('software/' + id + '/' + version + '/ui/page.json')
+        ? ['assets/native.json','assets/rules.json','manifest.json','signature.json','ui/page.json','worker/main.js']
+        : existsSync('software/' + id + '/' + version + '/ui/bundle.nshc')
         ? ['assets/native.json','assets/rules.json','manifest.json','signature.json','ui/bundle.nshc','worker/main.js']
         : existsSync('software/' + id + '/' + version + '/signature.json')
         ? ['manifest.json','native.json','nsh/bundle.nshc','rules.json','signature.json']
