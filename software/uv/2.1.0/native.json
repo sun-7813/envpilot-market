@@ -1,0 +1,16 @@
+{
+  "apiVersion": 1,
+  "id": "uv",
+  "version": "0.1.0",
+  "name": "uv",
+  "description": "Python 环境与包管理工具",
+  "kind": "runtime",
+  "download": {
+    "source": "metadata"
+  },
+  "executables": [
+    "uv.exe",
+    "uv"
+  ],
+  "tool": true
+}
