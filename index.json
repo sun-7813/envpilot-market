@@ -1,5 +1,5 @@
 {
-  "generation": 3,
+  "generation": 4,
   "releases": [
     {
       "id": "org.envpilot.software.minio",
@@ -96,6 +96,248 @@
       "origins": [],
       "name": "HTTP 状态码速查",
       "description": "16 条 HTTP 状态码与排查提示。"
+    },
+    {
+      "id": "org.envpilot.software.bun",
+      "version": "1.0.1",
+      "digest": "c55d50e27ea640c9f82f7654e16125ba1a8f7f5286293596582d1c9a4e5d027e",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "bun-1.0.1.epp",
+      "origins": [],
+      "name": "Bun",
+      "description": "JavaScript 与 TypeScript 运行时。",
+      "category": "runtime",
+      "tags": [
+        "Bun",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.erlang",
+      "version": "1.0.1",
+      "digest": "0a84b8fec9397e08f37210412895b2107e011a49dae780f1acd162c735653a26",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "erlang-1.0.1.epp",
+      "origins": [],
+      "name": "Erlang",
+      "description": "RabbitMQ 依赖运行环境",
+      "category": "runtime",
+      "tags": [
+        "Erlang",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.flutter",
+      "version": "1.0.1",
+      "digest": "500552f5e345a49da419214f1d05b36873fe8b07d88c0b8c8ff27db17e10a980",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "flutter-1.0.1.epp",
+      "origins": [],
+      "name": "Flutter",
+      "description": "Flutter 与 Dart SDK",
+      "category": "runtime",
+      "tags": [
+        "Flutter",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.go",
+      "version": "1.0.1",
+      "digest": "16845df90d0318bd1a4001c82082ce08ea1cb6f2496affe5da9f9b81ac6f9bd8",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "go-1.0.1.epp",
+      "origins": [],
+      "name": "Go",
+      "description": "高效并发与服务开发",
+      "category": "runtime",
+      "tags": [
+        "Go",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.java",
+      "version": "1.0.1",
+      "digest": "d5a9d8fb165d0ad1981b0a0702a524d2ffc1fefd1d1c199cd69d93e5dda21804",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "java-1.0.1.epp",
+      "origins": [],
+      "name": "Java",
+      "description": "跨平台应用运行环境",
+      "category": "runtime",
+      "tags": [
+        "Java",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.maven",
+      "version": "1.0.1",
+      "digest": "0a8284d1fbccd56d1f6e9a6c9bd742826201cd0ce545fe650f66beac761dab72",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "maven-1.0.1.epp",
+      "origins": [],
+      "name": "Maven",
+      "description": "Java 项目构建工具",
+      "category": "runtime",
+      "tags": [
+        "Maven",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.miniconda",
+      "version": "1.0.1",
+      "digest": "09444ed8298c0804f45c3e54b242c501d0c94bddcc8c8bc24043e60d4a2fa58a",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "miniconda-1.0.1.epp",
+      "origins": [],
+      "name": "Miniconda",
+      "description": "Conda 环境管理工具",
+      "category": "runtime",
+      "tags": [
+        "Miniconda",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.node",
+      "version": "1.0.1",
+      "digest": "8feee46a287ecec19d4aedd3b7d72d3d18ffd26027f0f712972f68ceed9509fb",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "node-1.0.1.epp",
+      "origins": [],
+      "name": "Node.js",
+      "description": "JavaScript 运行时",
+      "category": "runtime",
+      "tags": [
+        "Node.js",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.php",
+      "version": "1.0.1",
+      "digest": "75153e0c9c31e43e9b788ac0f803bfd368241afe9be82ab034ff9480791f43fa",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "php-1.0.1.epp",
+      "origins": [],
+      "name": "PHP",
+      "description": "Web 应用开发",
+      "category": "runtime",
+      "tags": [
+        "PHP",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.python",
+      "version": "1.0.1",
+      "digest": "de764c24edde93489f857731d46145a2ed508aef0bbb111936eeec493526cc37",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "python-1.0.1.epp",
+      "origins": [],
+      "name": "Python",
+      "description": "脚本与后端开发",
+      "category": "runtime",
+      "tags": [
+        "Python",
+        "NSH"
+      ],
+      "sdkMajor": 2
+    },
+    {
+      "id": "org.envpilot.software.rust",
+      "version": "1.0.1",
+      "digest": "31940729d44d0890a4ef3d8f3b550f0628eed90aae155ea55c68d59ae5b1cd29",
+      "publisher": "sun-7813",
+      "publisherId": 171221927,
+      "repository": "envpilot-market",
+      "repositoryId": 1495856297,
+      "commit": "cb6ccfd6afbabb882cfbe58ca73d786537d55644",
+      "license": "MIT",
+      "build": "BUILD.md",
+      "asset": "rust-1.0.1.epp",
+      "origins": [],
+      "name": "Rust",
+      "description": "安全可靠的系统编程",
+      "category": "runtime",
+      "tags": [
+        "Rust",
+        "NSH"
+      ],
+      "sdkMajor": 2
     }
   ],
   "withdrawn": [
