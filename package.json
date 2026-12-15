@@ -1,0 +1,16 @@
+{
+  "name": "envpilot-market-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "test": "node --test docs/check.test.mjs scripts/catalog.test.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vue": "3.5.47",
+    "fflate": "0.8.2",
+    "ajv": "8.17.1"
+  }
+}

@@ -1,0 +1,11 @@
+:root {
+  --vp-c-brand-1: #087468;
+  --vp-c-brand-2: #09786e;
+  --vp-c-brand-3: #09675e;
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+}
+.dark { --vp-c-brand-1: #60e2c5; }
+.VPHome .VPHero {
+  background: radial-gradient(ellipse at 85% 15%, #15bd9a17, transparent 58%);
+}
+.VPHero .text { letter-spacing: -.035em; }
