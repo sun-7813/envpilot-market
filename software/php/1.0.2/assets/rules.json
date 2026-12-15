@@ -1,0 +1,1 @@
+{"api":1,"project":{"managers":[{"id":"php","label":"PHP"}],"tasks":[{"id":"serve","label":"PHP 开发服务器","entry":"public","args":"","entryLabel":"网站根目录","entryPlaceholder":"public","usesPort":true,"port":8000,"requiresEntry":true},{"id":"script","label":"运行 PHP 脚本","entry":"index.php","args":"","entryLabel":"脚本文件","entryPlaceholder":"index.php","requiresEntry":true}]}}

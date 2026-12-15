@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 
 const guides = [
+  { text: 'SDK 2 · 运行时页面', link: '/tutorials/runtime-pages' },
   { text: '选择插件类型', link: '/tutorials/' },
   { text: 'Web 交互工具', link: '/tutorials/web' },
   { text: '下载助手 · HTML / Vue / React', link: '/tutorials/download' },

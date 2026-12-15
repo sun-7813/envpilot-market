@@ -1,0 +1,1 @@
+{"apiVersion":1,"id":"python","version":"0.1.0","name":"Python","description":"脚本与后端开发","kind":"runtime","download":{"source":"flyenv","installer":"python"},"executables":["python.exe","python3","python"],"tool":false,"bundled":true}

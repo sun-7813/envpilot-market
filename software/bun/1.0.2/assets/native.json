@@ -1,0 +1,1 @@
+{"apiVersion":1,"id":"bun","version":"0.1.0","name":"Bun","description":"JavaScript 与 TypeScript 运行时。","kind":"runtime","executables":["bun.exe","bun"],"tool":false,"environmentPrefix":"BUN_","launch":{"runtimePrefix":["run","--bun"],"dependencyArgs":["install"],"environment":{}}}
