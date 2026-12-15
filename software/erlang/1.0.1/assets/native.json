@@ -1,0 +1,1 @@
+{"apiVersion":1,"id":"erlang","version":"0.1.0","name":"Erlang","description":"RabbitMQ 依赖运行环境","kind":"runtime","executables":["erl.exe","erl"],"tool":true}

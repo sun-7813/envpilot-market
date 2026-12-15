@@ -2,6 +2,8 @@
 
 [开发者中心](https://sun-7813.github.io/envpilot-market/) · [分类与标签](docs/plugin-categories.md)
 
+运行环境分类提供 Bun、Node.js、Python、Miniconda、Java、Maven、Go、Rust、PHP、Flutter 和 Erlang。版本 1.0.1 要求支持 SDK 2 的客户端和 NSH 0.9.0 Windows 引擎。使用 Maven 时请同时启用 Java。运行项目和安装依赖前请核对项目路径与命令。
+
 HTTP 状态码速查是一个离线数据表。安装时核对读取数据和注册视图权限，启用后在工具页打开速查表。1.1.0 补充状态码并可选公开目录标题，不访问网络。0.9.0 仅供撤回测试。
 
 速查表源码位于 source 下，软件插件源码位于 software 下，打包方法见 [BUILD.md](BUILD.md)。所有文件使用 MIT 许可。目录只记录来源和摘要，不授予官方信任。问题和撤回请求可提交到 [Issues](https://github.com/sun-7813/envpilot-market/issues)，请附插件 ID、版本和摘要，不要上传个人数据。
