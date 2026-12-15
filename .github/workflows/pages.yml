@@ -1,10 +1,12 @@
 name: Developer Center
 on:
   push:
-    branches: [docs/developer-center]
+    branches: [main]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
-concurrency: envpilot-docs
+concurrency: envpilot-docs-${{ github.ref }}
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,6 +25,7 @@ jobs:
         with:
           path: docs/.vitepress/dist
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

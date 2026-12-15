@@ -6,8 +6,8 @@ import data from '../source/1.0.0/data/resources.json' with { type: 'json' }
 export const initial = JSON.stringify({ ...manifest, id: 'io.example.http-codes' }, null, 2)
 const properties = Object.fromEntries(Object.entries(manifest).map(([key, value]) => [key, { const: value }]))
 properties.id = { type: 'string', maxLength: 128, pattern: '^[a-z0-9][a-z0-9_-]*([.][a-z0-9][a-z0-9_-]*)*$', not: { const: manifest.id } }
-properties.name = { type: 'string', pattern: '\\S' }
-properties.version = { type: 'string', pattern: '^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$' }
+properties.name = { type: 'string', maxLength: 128, pattern: '\\S' }
+properties.version = { type: 'string', maxLength: 128, pattern: '^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$' }
 const validate = new Ajv().compile({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false })
 
 export function parse(text) {
@@ -17,6 +17,11 @@ export function parse(text) {
     throw new Error((e.instancePath || e.params.missingProperty || e.params.additionalProperty || 'JSON') +
       ' 不符合练习模板。请使用独立的小写 ID、非空名称和三段数字版本，保留其他字段。')
   }
+  if (value.id.split('.').some(part => /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/.test(part)))
+    throw new Error('ID 各段不能使用 Windows 保留名称')
+  if (/\p{Cc}/u.test(value.name)) throw new Error('名称不能包含控制字符')
+  if (value.version.split('.').some(part => BigInt(part) > BigInt('18446744073709551615')))
+    throw new Error('版本号各段不能超过 64 位无符号整数范围')
   return value
 }
 

@@ -1,7 +1,9 @@
 # EnvPilot 免费插件目录
 
-HTTP 状态码速查是一个离线数据表。安装后授予读取数据和注册视图权限，启用后在工具页打开速查表。1.1.0 补充状态码并可选公开目录标题，不访问网络。0.9.0 仅供撤回测试。
+[开发者中心](https://sun-7813.github.io/envpilot-market/) · [分类与标签](docs/plugin-categories.md)
 
-每个版本的完整源文件位于 source 下，打包方法见 [BUILD.md](BUILD.md)。所有文件使用 MIT 许可。目录只记录来源和摘要，不授予官方信任。问题和撤回请求可提交到 [Issues](https://github.com/sun-7813/envpilot-market/issues)，请附插件 ID、版本和摘要，不要上传个人数据。
+HTTP 状态码速查是一个离线数据表。安装时核对读取数据和注册视图权限，启用后在工具页打开速查表。1.1.0 补充状态码并可选公开目录标题，不访问网络。0.9.0 仅供撤回测试。
+
+速查表源码位于 source 下，软件插件源码位于 software 下，打包方法见 [BUILD.md](BUILD.md)。所有文件使用 MIT 许可。目录只记录来源和摘要，不授予官方信任。问题和撤回请求可提交到 [Issues](https://github.com/sun-7813/envpilot-market/issues)，请附插件 ID、版本和摘要，不要上传个人数据。
 
 发布时先提交源码和包，再在 index.json 中引用不可变提交。版本只追加，撤回时移除对应条目并将 SHA-256 永久加入 withdrawn，同时递增 generation。不得复用旧版本号。

@@ -13,7 +13,7 @@ test('offline example contains the documented first row and independent ID', () 
 })
 test('reject invalid input and changes to fixed permissions', () => {
   assert.throws(() => pack('{'))
-  for (const change of [{id:'BAD'}, {id:'io.github.sun-7813.http-codes'}, {permissions:[]}, {version:'01.0.1'}, {sdkMajor:2}, {name:' '}]) {
+  for (const change of [{id:'BAD'}, {id:'io.github.sun-7813.http-codes'}, {permissions:[]}, {version:'01.0.1'}, {sdkMajor:2}, {name:' '}, {id:'io.aux.demo'}, {name:'bad\nname'}, {name:'长'.repeat(129)}, {version:'18446744073709551616.0.0'}]) {
     assert.throws(() => pack(JSON.stringify({...JSON.parse(initial), ...change})))
   }
 })

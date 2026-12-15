@@ -22,6 +22,7 @@ const items = [
   { text: '数据源与视图', link: '/sdk/v1/views' },
   { text: '模板与校验', link: '/lab' },
   { text: '发布与撤回', link: '/release' },
+  { text: '分类与标签', link: '/plugin-categories' },
   { text: '常见问题', link: '/faq' }
 ]
 export default defineConfig({

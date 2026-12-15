@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
-    "test": "node --test docs/check.test.mjs"
+    "test": "node --test docs/check.test.mjs scripts/catalog.test.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4",
