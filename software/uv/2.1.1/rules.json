@@ -1,0 +1,72 @@
+{
+  "api": 1,
+  "legacyPath": "uvPath",
+  "metadata": {
+    "url": "https://astral.sh/uv/install.sh",
+    "provider": "flyenv-uv-template",
+    "version": "(?m)^APP_VERSION=\"([0-9A-Za-z.+-]+)\"\\s*$",
+    "base": "(?m)^\\s*ARTIFACT_DOWNLOAD_URLS=\"(https://[^\" ]+)(?: [^\"]*)?\"\\s*$",
+    "hosts": [
+      "github.com",
+      "releases.astral.sh"
+    ],
+    "suffix": "/uv/releases/download/{version}",
+    "asset": "uv-{target}.{ext}",
+    "block": "(?s)\"{asset}\"\\)\\s*(.*?)\\s*;;",
+    "checksum": "_checksum_value=\"([0-9a-fA-F]{64})\"",
+    "targets": {
+      "win-x86": "x86_64-pc-windows-msvc",
+      "mac-x86": "x86_64-apple-darwin",
+      "mac-arm": "aarch64-apple-darwin",
+      "linux-x86": "x86_64-unknown-linux-gnu",
+      "linux-arm": "aarch64-unknown-linux-gnu"
+    }
+  },
+  "projectManager": {
+    "runtime": "python",
+    "env": {
+      "UV_CACHE_DIR": "{download}/uv-cache",
+      "UV_PYTHON_DOWNLOADS": "never",
+      "UV_PROJECT_ENVIRONMENT": "{venv}"
+    },
+    "run": [
+      "run",
+      "--python",
+      "{python}",
+      "python"
+    ],
+    "create": [
+      "venv",
+      "--python",
+      "{python}",
+      "{venv}"
+    ],
+    "dependencies": [
+      {
+        "file": "pyproject.toml",
+        "args": [
+          "sync",
+          "--python",
+          "{python}"
+        ]
+      },
+      {
+        "file": "requirements.txt",
+        "create": true,
+        "args": [
+          "pip",
+          "install",
+          "--python",
+          "{interpreter}",
+          "-r",
+          "requirements.txt"
+        ]
+      }
+    ]
+  },
+  "migrateExisting": true,
+  "predecessors": [
+    "806b404d4bdd76b06ca65a32050ec94c95229965e2fdd6b71dd0f62ee9f126f1",
+    "491583d7b7b1c1b778241aeeb3f4d1c5a1c13964feafe64c4b07d23354163c88"
+  ]
+}

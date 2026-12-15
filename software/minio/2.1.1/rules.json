@@ -1,0 +1,27 @@
+{
+  "api": 1,
+  "probe": {
+    "flag": "--version",
+    "pattern": "(RELEASE\\.[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}Z)"
+  },
+  "consolePort": 9001,
+  "credentials": {
+    "prefix": "MINIO_",
+    "username": "MINIO_ROOT_USER",
+    "password": "MINIO_ROOT_PASSWORD",
+    "minUser": 3,
+    "minPassword": 8,
+    "forbidden": "/,=",
+    "reject": [
+      "minioadmin",
+      "minioadmin"
+    ],
+    "reference": "env",
+    "fallbackVersion": "RELEASE.2026-08-04T00-00-00Z"
+  },
+  "migrateExisting": true,
+  "predecessors": [
+    "dc59c54909edda4fce0d49f533bfa161d3929fd4b6f1f3f33f8a916677717b95",
+    "dd5eff5b1fa0183e3058e424eb20a31e5d7f7578db08623e69fa1e15a8428240"
+  ]
+}
