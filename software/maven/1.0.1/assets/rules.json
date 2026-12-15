@@ -1,0 +1,1 @@
+{"api":1,"project":{"managers":[{"id":"maven","label":"Maven"}],"tasks":[{"id":"package","label":"打包（package）","entry":"","args":""},{"id":"test","label":"测试（test）","entry":"","args":""},{"id":"verify","label":"验证（verify）","entry":"","args":""}]}}

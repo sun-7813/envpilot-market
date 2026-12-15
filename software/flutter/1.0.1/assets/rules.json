@@ -1,0 +1,1 @@
+{"api":1,"project":{"managers":[{"id":"flutter","label":"Flutter"}],"tasks":[{"id":"build-web","label":"构建 Web","entry":"","args":""},{"id":"doctor","label":"Flutter Doctor","entry":"","args":""}]}}
