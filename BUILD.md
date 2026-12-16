@@ -9,3 +9,7 @@ SDK 2 运行时 1.0.2 将 ui/bundle.nshc 替换为 ui/page.json，其余文件�
 SDK 2 运行时插件 1.0.1 使用 NSH 0.9.0。每个 software/<id>/1.0.1 目录包含六个原始包文件。运行 node build.mjs 会按路径排序原样封装，保留签名。对照 index.json 的 digest 验证输出。
 
 共享页面和桥接源码见 runtime-src/1.0.1。各插件的定义、任务、业务代码分别见包内的 assets/native.json、assets/rules.json、worker/main.js。编译流程和原始输入见 [客户端固定提交](https://github.com/sun-7813/mihu_devPilot/tree/14db0d5fc470b72d2763bf42944ea0cb940d482774bef9fe93c8a16ec7bdc9b6/scripts/runtime-package.mjs)。独立重签会改变包摘要。
+
+## 插件图标
+
+新版本可在 manifest.json 的可选 icon 字段提供 PNG 或 SVG 的 Base64 Data URL，含前缀最多 65536 字符。请使用有权分发的静态图形。市场生成脚本优先采用清单图标，其次使用 icons/<插件完整 ID>.svg。客户端以图片展示，缺失时使用内置品牌或分类图标。已发布包保持原样。旧客户端严格校验字段，请在支持 icon 的客户端上线后再发布新版索引。
