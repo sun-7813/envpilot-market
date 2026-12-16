@@ -21,7 +21,10 @@ export function metadata(release, manifest) {
   if (!Array.isArray(tags) || tags.length > 12 || tags.some(t =>
     typeof t !== 'string' || !t.trim() || /\p{Cc}/u.test(t) || Buffer.byteLength(t) > 48)) throw Error('插件标签无效')
   if (!Number.isInteger(manifest.sdkMajor) || manifest.sdkMajor < 1) throw Error('SDK 主版本无效')
-  return { ...release, category, tags, sdkMajor: manifest.sdkMajor }
+  const icon = manifest.icon
+  if (icon != null && (typeof icon !== 'string' || icon.length > 65536 ||
+    !/^data:image\/(png|svg\+xml);base64,[a-z0-9+/=]+$/i.test(icon))) throw Error('插件图标无效')
+  return { ...release, category, tags, sdkMajor: manifest.sdkMajor, ...(icon ? { icon } : {}) }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -37,7 +40,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     // Older releases may be pinned to a commit outside the docs checkout.
     const raw = existsSync(file) ? readFileSync(file, 'utf8')
       : execFileSync('git', ['show', r.commit + ':' + file], { encoding: 'utf8', windowsHide: true })
-    return metadata(r, JSON.parse(raw))
+    const manifest = JSON.parse(raw)
+    const icon = 'icons/' + r.id + '.svg'
+    if (!manifest.icon && existsSync(icon)) manifest.icon = 'data:image/svg+xml;base64,' + readFileSync(icon).toString('base64')
+    return metadata(r, manifest)
   })
   writeFileSync(output, JSON.stringify(index, null, 2) + '\n', { flag: 'wx' })
 }
