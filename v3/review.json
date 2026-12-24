@@ -1,0 +1,97 @@
+{
+  "format": 3,
+  "sdk": {
+    "compile.mjs": "9b9fc6f1c267757ba0bf4fafc953351484eaf606be542fb828f2f476dd784980",
+    "index.d.ts": "d4b9dd3d249ee88a6d4373a86d9a23dc1a88459f8cd4192e5780bcfca65b9aeb",
+    "pack.mjs": "6646532ee4de566ad43cffe324ae1ef7c05068a9bb840e47d30fe9e1f572bb3d",
+    "package-lock.json": "ccf3b44839500b514635dc9516e65b8d2a2e094b5282e0029984556205422e72",
+    "package.json": "15910f9bdd2921c7586a52138ccf20a54a394fc0f773d2f184a7144c65cf3e24",
+    "worker.mjs": "c2396b9464461aa90767be0962e7e22263453cb7d3e4bbc4bdf743f832db6f1d"
+  },
+  "packages": [
+    {
+      "id": "org.envpilot.v3.bun",
+      "version": "1.0.0",
+      "source": "f355996da6e72f5b172386f80222254135d84f5d33ad73d44d16c7fd8426b336",
+      "content": "c6cf72c9774b68f68a1511f3eb406ba8141f1431931df1f24aa7baa9231870db"
+    },
+    {
+      "id": "org.envpilot.v3.erlang",
+      "version": "1.0.0",
+      "source": "8b585f1023d6f654c22fd89a19bee48bba60800e18727fabec9679b6a7cb233e",
+      "content": "b56c1740191320bfaf69cd739f32a8f149ddadb3b29471e2ccadbab3dedadf22"
+    },
+    {
+      "id": "org.envpilot.v3.flutter",
+      "version": "1.0.0",
+      "source": "81ca1c0dd7f0eb1aeefbbb9774d9ffa790f0ddab04c97d0f63104989f717773d",
+      "content": "8d337f82f04e5598a6f4975554ca317561e672120e97911495c0f271693fa470"
+    },
+    {
+      "id": "org.envpilot.v3.go",
+      "version": "1.0.0",
+      "source": "9cb88f01d3c7ca51fdf317c3215bfeb6b55984f00cd1cbf97cfc484f2af535c0",
+      "content": "f79c37b746af46042a3316f12741a6af1d74e034a404a254ff5735269c888cbc"
+    },
+    {
+      "id": "org.envpilot.v3.http-codes",
+      "version": "1.0.0",
+      "source": "85a1e70cedde835266d85a2723e57939538dbdd2d6e5b7d46c5d6919f6ab5fce",
+      "content": "828b74cef2a8e3af48a576d165cb566750c612632f11c25ff336879b0b38cba5"
+    },
+    {
+      "id": "org.envpilot.v3.java",
+      "version": "1.0.0",
+      "source": "14f8cb0bcf289e653197fdfce2a8e1e30bee05566fe127d14e8e22dbf8b88855",
+      "content": "62ab725ce7060022a9bbdcbc12fbf37aa0c5526164046ff2babbedb746fe3a59"
+    },
+    {
+      "id": "org.envpilot.v3.maven",
+      "version": "1.0.0",
+      "source": "1920b2e1e1133bfc03964f887cb7d0ba8dc9d2ebf227ca258aa6e33648c312b1",
+      "content": "f12110fac1e26e6641901c669bba8da88f1877bb836f12d065c9946e7da0500a"
+    },
+    {
+      "id": "org.envpilot.v3.miniconda",
+      "version": "1.0.0",
+      "source": "bf8d2565e0dda71d776221045a58342f0b1f24bba6a5fdad7fbd0012b15312d5",
+      "content": "7621ad34230d2fe58fbd9ecfd5db5cc8a0196d192615bd61f7213272996b1188"
+    },
+    {
+      "id": "org.envpilot.v3.minio",
+      "version": "1.0.0",
+      "source": "26b8007a68bd9aa4227fb97844ce4e506a436f495bd48962ff7966f4586b4f8e",
+      "content": "15c642de0d6b5863fe9af54e56f0ba8203e7cf66ec143a0aadba921dfffc4216"
+    },
+    {
+      "id": "org.envpilot.v3.node",
+      "version": "1.0.0",
+      "source": "18440febe0ad2155de3d2ffde788002c8e19d1a53cd8d9256cf3b6ea1450d799",
+      "content": "b169f41d7e47c816bdca2fc4b9496dbdb98f4440247d8b6c327565b6fb677d67"
+    },
+    {
+      "id": "org.envpilot.v3.php",
+      "version": "1.0.0",
+      "source": "a0f056ddd5c1a5cd687d4d3cd3aa07dbf53cbb01750a6e3977fa419582073db1",
+      "content": "a39e559d08318ca7609b756e9e8788b031ec5fa6e8ff40f94274ee8b317e4e1b"
+    },
+    {
+      "id": "org.envpilot.v3.python",
+      "version": "1.0.0",
+      "source": "0abda741ca846a115851adf1dfeece4d442d02c8e37c8c9fca18a4764f88c105",
+      "content": "f117761ff200bfab01b905394d38de3564f26d4b5160bf3307909a860e29bd46"
+    },
+    {
+      "id": "org.envpilot.v3.rust",
+      "version": "1.0.0",
+      "source": "5bb505a3df91460a2a72d1e31caf58a74ddf4511519a32c89426282d01a53661",
+      "content": "b149052edb496f5e2116fd7ecb9dc8d2877dc0094c3bc8182f4a4e97491bf39b"
+    },
+    {
+      "id": "org.envpilot.v3.uv",
+      "version": "1.0.0",
+      "source": "d1c4d8e7359874a06500c0d4e931276c25e3040352e502480d36fba6bce1e71e",
+      "content": "468224185447143a15c3114f763bfb09f8e54c224f68e903bebe8a7a626742cc"
+    }
+  ]
+}
