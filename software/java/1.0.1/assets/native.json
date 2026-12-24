@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"java","version":"0.1.0","name":"Java","description":"跨平台应用运行环境","kind":"runtime","executables":["java.exe","java"],"tool":false,"bundled":true}

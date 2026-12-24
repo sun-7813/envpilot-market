@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"node","version":"0.1.0","name":"Node.js","description":"JavaScript 运行时","kind":"runtime","download":{"source":"node-dist"},"executables":["node.exe","node"],"tool":false}

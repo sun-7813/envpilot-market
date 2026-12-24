@@ -1,0 +1,11 @@
+{
+  "name": "@envpilot/nsh",
+  "version": "3.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "types": "./index.d.ts",
+  "bin": { "envpilot-epp": "./pack.mjs" },
+  "dependencies": { "typescript": "5.8.3" },
+  "engines": { "node": ">=22.22.2" }
+}

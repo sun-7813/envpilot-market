@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"maven","version":"0.1.0","name":"Maven","description":"Java 项目构建工具","kind":"runtime","download":{"source":"maven-central"},"executables":["mvn.cmd","mvn"],"tool":true,"requires":["java"]}

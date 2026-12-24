@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"flutter","version":"0.1.0","name":"Flutter","description":"Flutter 与 Dart SDK","kind":"runtime","download":{"source":"flutter-releases"},"executables":["flutter.bat","flutter"],"tool":false}

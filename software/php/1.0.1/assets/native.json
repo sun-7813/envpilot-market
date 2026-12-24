@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"php","version":"0.1.0","name":"PHP","description":"Web 应用开发","kind":"runtime","executables":["php.exe","php"],"tool":false}

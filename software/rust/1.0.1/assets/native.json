@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"rust","version":"0.1.0","name":"Rust","description":"安全可靠的系统编程","kind":"runtime","download":{"source":"flyenv","layout":"rust-toolchain"},"executables":["rustc.exe","rustc"],"tool":false,"bundled":true}
