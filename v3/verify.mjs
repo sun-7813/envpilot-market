@@ -7,6 +7,14 @@ process.chdir(fileURLToPath(new URL(".",import.meta.url)))
 const lf=text=>text.replace(/\r\n/g,"\n")
 const load=async name=>lf(await readFile(name,"utf8"))
 const read=async dir=>load("plugins/"+dir+"/App.tsx")
+// The legacy publisher copied executable packages to the site root. Refuse
+// a stale checkout before verifying the 14 reviewed v3 source trees.
+const root=await readdir("..")
+assert(!root.some(name=>name.toLowerCase()==="index.json"),"Remove the retired market index")
+if(root.includes("packages")){
+  const legacy=(await readdir("../packages",{recursive:true})).filter(name=>/\.(?:epp|ep-local|nshc)$/i.test(name))
+  assert.deepEqual(legacy,[],"Remove legacy market packages")
+}
 const list=(await readdir("plugins")).sort()
 const {publicKey,privateKey}=generateKeyPairSync("ed25519")
 const release={format:3,sdk:{},packages:[]}
