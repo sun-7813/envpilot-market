@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"miniconda","version":"0.1.0","name":"Miniconda","description":"Conda 环境管理工具","kind":"runtime","download":{"source":"miniconda","installer":"miniconda"},"executables":["conda.exe","conda.bat","conda"],"tool":true}

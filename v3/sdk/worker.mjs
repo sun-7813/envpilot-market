@@ -6,7 +6,7 @@ import {digest} from "./compile.mjs"
 
 const target="x86_64-pc-windows-msvc"
 const args=["main.rs","--edition=2021","--crate-name","envpilot_worker","--target",target,
-  "-C","opt-level=z","-C","panic=abort","-C","strip=symbols","-C","link-arg=/Brepro","-o","worker.exe"]
+  "-C","opt-level=z","-C","target-feature=+crt-static","-C","panic=abort","-C","strip=symbols","-C","link-arg=/Brepro","-o","worker.exe"]
 
 // A publisher builds its own source only. The installed app independently
 // compares the signed build with the artifact rebuilt from the reviewed tree.

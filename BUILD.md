@@ -1,15 +1,33 @@
-# 可重复构建
+# 编译与发布
 
-SDK 2 运行时 1.0.2 将 ui/bundle.nshc 替换为 ui/page.json，其余文件结构相同。运行 node build.mjs 可以重建所有版本。runtime-src/1.0.2/page.mjs 提供页面声明 API。标准模板由 EnvPilot 0.3.10 及以上客户端渲染，无需本地 NSH 编译器。
+在 Windows x64 上使用 Node.js 22.22.2 或更高版本。仅开发者中心站点依赖 VitePress，桌面和插件包均不包含该站点。
 
-检出 index.json 对应条目中的 commit。在该提交的根目录运行 node build.mjs（Node.js 22.15 或更高版本，无第三方依赖）。脚本将 source 下各版本的三个文件或 software 下各版本的 manifest.json 和 native.json（2.0 版另含 nsh/bundle.nshc、rules.json） 原样存为 ZIP，输出到 packages 并打印 SHA-256。结果应与索引 digest 完全一致。宿主解释清单和 JSON，HTML 为静态说明，无外部代码。
+```powershell
+npm ci --prefix v3/sdk --ignore-scripts
+npm test
+npm ci
+npm run build
+```
 
-2.1 起软件包还包含 signature.json，签名覆盖其余四个文件。核验提交时直接封装已签名文件，不在市场仓库保存私钥。
+`v3/verify.mjs` 重新编译所有 `plugins/*/App.tsx`，检查源码、SDK、规范化声明的摘要与签名域。旧网页、旧签名和旧包已经退役，原发布记录可在历史提交 `9e9ad31` 查阅。禁止使用历史发布密钥签发新版插件。
 
-SDK 2 运行时插件 1.0.1 使用 NSH 0.9.0。每个 software/<id>/1.0.1 目录包含六个原始包文件。运行 node build.mjs 会按路径排序原样封装，保留签名。对照 index.json 的 digest 验证输出。
+## 开发与验证
 
-共享页面和桥接源码见 runtime-src/1.0.1。各插件的定义、任务、业务代码分别见包内的 assets/native.json、assets/rules.json、worker/main.js。编译流程和原始输入见 [客户端固定提交](https://github.com/sun-7813/mihu_devPilot/tree/14db0d5fc470b72d2763bf42944ea0cb940d482774bef9fe93c8a16ec7bdc9b6/scripts/runtime-package.mjs)。独立重签会改变包摘要。
+使用 Node.js 22.22.2 以上的开发工具，在 v3 目录运行以下命令。桌面运行时无需 Node.js。
 
-## 插件图标
+```powershell
+npm ci --prefix sdk --ignore-scripts
+node verify.mjs
+node sdk/pack.mjs check plugins/http-codes
+```
 
-新版本可在 manifest.json 的可选 icon 字段提供 PNG 或 SVG 的 Base64 Data URL，含前缀最多 65536 字符。请使用有权分发的静态图形。市场生成脚本优先采用清单图标，其次使用 icons/<插件完整 ID>.svg。客户端以图片展示，缺失时使用内置品牌或分类图标。已发布包保持原样。旧客户端严格校验字段，请在支持 icon 的客户端上线后再发布新版索引。
+[review.json](review.json) 固定了编译工具、源码和声明正文的 SHA-256。源码按 UTF-8 和 LF 核对。修改后审查 diff，再执行 `node verify.mjs --record`，同时在桌面仓库重建并复核 `native/catalog.json`。未经审查不要替换记录。SDK 源码来自桌面工程 `native/sdk` 的同名文件。更新时按清单同步六个文件。
+
+[verify.mjs](verify.mjs) 用临时 Ed25519 密钥逐包验证可复现签名、签名域隔离、命名空间和 HTTP 状态码速查的搜索与空结果。临时签名只在内存里生成。使用桌面仓库的 `native/scripts/verify-market.ps1 -Plugins <本目录绝对路径>\plugins` 可以进一步验证真实 HTTPS、离线目录、撤回、损坏和拒绝回退。
+
+## 新一代发布
+
+1. 仅在批准的发布环境中从受保护的文件注入 `ENVPILOT_SIGNING_KEY_V3`。它指向专用 Ed25519 PKCS#8 私钥。对应的 32 字节公钥按小写十六进制写入桌面发布环境的 `ENVPILOT_MARKET_KEY_V3`。
+2. 先完成源码与内容校验，选用高于当前目录的 generation。撤回清单是所有历史撤回的 `content` 摘要数组。运行 `node sdk/pack.mjs market plugins <新空输出目录> <代次> <撤回清单文件>`。
+3. 复核包摘要、内容摘要、发布者与版本。在独立的 `v3/releases/` 下先交付按摘要命名的不可变 `.epp`，验证可读取后最后更新 `index.epm`。记录构建提交、审核人、索引摘要、代次和撤回范围。不可复用已发布版本或删除旧撤回记录。正式发布走单独的发布审批。
+4. 旧包不可直接安装。用户从新目录重新选择并授权，绑定现有安装位置时不迁移旧授权。Maven 需要 Java。HTTP 速查不要求网络权限，可选的目录标题贡献允许单独撤销。

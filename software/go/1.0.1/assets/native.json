@@ -1,1 +1,0 @@
-{"apiVersion":1,"id":"go","version":"0.1.0","name":"Go","description":"高效并发与服务开发","kind":"runtime","download":{"source":"flyenv","app":"golang"},"executables":["go.exe","go"],"tool":false,"bundled":true}

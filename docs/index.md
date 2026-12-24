@@ -1,33 +1,10 @@
----
-layout: home
-hero:
-  name: EnvPilot
-  text: 插件开发者中心
-  tagline: 从第一个离线工具到跨插件协作，按场景学习开发，按接口查询权限。
-  actions:
-    - theme: brand
-      text: 构建第一个插件 →
-      link: /start
-    - theme: alt
-      text: 浏览 SDK v1
-      link: /sdk/v1/web
-features:
-  - title: 开发教程
-    details: 选择 Web、Rust 或 NSH，从示例构建到安装验收。
-    link: /tutorials/
-  - title: SDK 参考
-    details: 查询 Web 与 Rust 的调用签名、返回类型、权限和错误处理。
-    link: /sdk/v1/access
-  - title: 在线练习
-    details: 校验离线表格清单，在浏览器生成第一个 .epp 练习包。
-    link: /lab
-  - title: 声明能力
-    details: 对照真实清单理解包格式、SDK 主版本和每项权限的用途。
-    link: /sdk/v1/manifest
-  - title: 组织数据
-    details: 让宿主将 JSON 行映射到列，在标签页和独立窗口中展示。
-    link: /sdk/v1/views
-  - title: 发布版本
-    details: 复现构建、核对 SHA-256，了解目录收录和撤回流程。
-    link: /release
----
+# EnvPilot 原生插件开发
+
+从一个不需要网络权限的 HTTP 状态码表开始。EnvPilot 从 NSH TSX 中读取声明，为插件注册导航和操作。涉及软件安装、目录、凭据和进程的请求由桌面核验。Rust 任务还需独立的构建审核。
+
+- [从源码验证第一个插件](./start.md)
+- [选择运行时、服务或工具](./plugin-categories.md)
+- [版本、签名与撤回](./release.md)
+- [处理升级与旧数据](./faq.md)
+
+新版桌面仅接受 v3 包，旧格式已停止分发。

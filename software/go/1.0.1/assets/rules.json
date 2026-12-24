@@ -1,1 +1,0 @@
-{"api":1,"project":{"managers":[{"id":"go","label":"Go"}],"tasks":[{"id":"run","label":"运行 Go 包 / 文件","entry":".","args":"","entryLabel":"包目录或文件","entryPlaceholder":". 或 main.go","requiresEntry":true}]}}

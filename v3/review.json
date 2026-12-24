@@ -6,7 +6,7 @@
     "pack.mjs": "6646532ee4de566ad43cffe324ae1ef7c05068a9bb840e47d30fe9e1f572bb3d",
     "package-lock.json": "ccf3b44839500b514635dc9516e65b8d2a2e094b5282e0029984556205422e72",
     "package.json": "15910f9bdd2921c7586a52138ccf20a54a394fc0f773d2f184a7144c65cf3e24",
-    "worker.mjs": "c2396b9464461aa90767be0962e7e22263453cb7d3e4bbc4bdf743f832db6f1d"
+    "worker.mjs": "098ee6b5a3c70a394f24d5b401db8d91d6e57a9a0a66e9929071e7d20a3df6e8"
   },
   "packages": [
     {
