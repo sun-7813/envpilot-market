@@ -11,8 +11,10 @@ const read=async dir=>load("plugins/"+dir+"/App.tsx")
 // a stale checkout before verifying the 14 reviewed v3 source trees.
 const root=await readdir("..")
 assert(!root.some(name=>name.toLowerCase()==="index.json"),"Remove the retired market index")
-if(root.includes("packages")){
-  const legacy=(await readdir("../packages",{recursive:true})).filter(name=>/\.(?:epp|ep-local|nshc)$/i.test(name))
+const oldFile=/\.(?:epp|envp|ep-local|nshc)$/i
+assert(!root.some(name=>oldFile.test(name)),"Remove retired packages from the site root")
+for(const folder of root.filter(name=>name.toLowerCase()==="packages")){
+  const legacy=(await readdir("../"+folder,{recursive:true})).filter(name=>oldFile.test(name))
   assert.deepEqual(legacy,[],"Remove legacy market packages")
 }
 const list=(await readdir("plugins")).sort()
