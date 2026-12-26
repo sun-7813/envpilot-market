@@ -1,0 +1,17 @@
+{
+  "id": "go",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "Go",
+  "description": "管理 Go 工具链及本机项目运行。",
+  "executables": [
+    "go.exe",
+    "go"
+  ],
+  "download": {
+    "source": "flyenv",
+    "app": "golang"
+  },
+  "bundled": true
+}

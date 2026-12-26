@@ -45,3 +45,18 @@ test("new service has fixed launch arguments and optional pinned distribution",(
     assert.throws(()=>compile(source.replace('mode="listen"',bad)))
   }
 })
+
+test("software definition and tool identity are part of the signed payload",()=>{
+  const source='import {Software,Tab} from "@envpilot/nsh";export default <Software id="org.envpilot.v3.runtime-demo" title="Demo" summary="Demo" profile="runtime-demo" version="1.0.0"><Tab label="Demo" text="Demo"/></Software>'
+  const d={apiVersion:3,id:"runtime-demo",name:"Demo",description:"Demo",kind:"runtime",executables:["demo.exe"]}
+  const build=patch=>compile(source,JSON.stringify({...d,...patch}))
+  assert.deepEqual(JSON.parse(build({}).view.definition),d)
+  assert.notEqual(build({description:"Changed"}).view.definition,build({}).view.definition)
+  for(const patch of [{id:"redis"},{executables:["../demo.exe"]},{requires:[d.id]},{kind:"service"}]){
+    assert.throws(()=>build(patch))
+  }
+  const panel=source.replaceAll("Software","Workbench").replace("runtime-demo","workbench-docker").replace(' profile="runtime-demo"',"")
+  assert.equal(compile(panel).view.capability,"docker")
+  assert.throws(()=>compile(panel.replace("workbench-docker","workbench-shell")))
+  assert.throws(()=>compile(panel,JSON.stringify(d)))
+})

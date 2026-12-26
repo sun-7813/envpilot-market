@@ -16,3 +16,5 @@ export declare function Task(props:{label:string,action:string}):unknown
 export declare function Utility(props:Identity & {
   capability:"download"|"library"|"git"|"storage"|"preview",children?:unknown
 }):unknown
+
+export declare function Workbench(props:Identity & { children?:unknown }):unknown

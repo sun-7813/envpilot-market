@@ -1,0 +1,103 @@
+{
+  "apiVersion": 3,
+  "id": "kafka",
+  "version": "0.2.0",
+  "name": "Kafka",
+  "description": "单节点 KRaft 消息服务",
+  "kind": "service",
+  "download": {
+    "source": "pinned",
+    "label": "Apache Software Foundation",
+    "provider": "apache",
+    "license": "Apache-2.0",
+    "message": "Apache 官方 Scala 2.13 发行版，安装时校验官方 SHA-512。KRaft 服务器需选择 JDK 17 或更高版本。",
+    "releases": [
+      {
+        "version": "4.1.1",
+        "platform": "win-x64",
+        "url": "https://archive.apache.org/dist/kafka/4.1.1/kafka_2.13-4.1.1.tgz",
+        "sha512": "eb2433e5330e4915a777fcc47447780e81a5041aacf0f787e5b5d06d767da7d484afb9f2ca8651e61769f2256f36967f6481baf17429b289bc2b1e6962640deb"
+      }
+    ]
+  },
+  "executables": [
+    "kafka-server-start.bat",
+    "kafka-server-start.sh"
+  ],
+  "category": "queue",
+  "port": 9092,
+  "extraPorts": [
+    9093
+  ],
+  "requires": [
+    "java"
+  ],
+  "service": {
+    "config": {
+      "file": "server.properties",
+      "header": "",
+      "template": "process.roles=broker,controller\nnode.id=1\ncontroller.quorum.voters=1@127.0.0.1:{{controllerPort}}\nlisteners=PLAINTEXT://127.0.0.1:{{port}},CONTROLLER://127.0.0.1:{{controllerPort}}\nadvertised.listeners=PLAINTEXT://127.0.0.1:{{port}}\ncontroller.listener.names=CONTROLLER\nlistener.security.protocol.map=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT\ninter.broker.listener.name=PLAINTEXT\nlog.dirs={{data|javaprops}}\noffsets.topic.replication.factor=1\ntransaction.state.log.replication.factor=1\ntransaction.state.log.min.isr=1\ngroup.initial.rebalance.delay.ms=0\n",
+      "settings": [
+        {
+          "type": "number",
+          "key": "controllerPort",
+          "default": 9093,
+          "min": 1,
+          "max": 65535
+        }
+      ]
+    },
+    "start": {
+      "args": [
+        "-Xms256m",
+        "-Xmx512m",
+        "-Djava.io.tmpdir={{home/temp|native}}",
+        "-Dkafka.logs.dir={{home/logs|native}}",
+        "-Dlog4j2.configurationFile={{root/config/log4j2.yaml|fileurl}}",
+        "-cp",
+        "{{root/libs/*|native}}",
+        "kafka.Kafka",
+        "{{config|native}}"
+      ],
+      "toolArgs": [
+        "-Xms256m",
+        "-Xmx512m",
+        "-Djava.io.tmpdir={{home/temp|native}}",
+        "-Dkafka.logs.dir={{home/logs|native}}",
+        "-Dlog4j2.configurationFile={{root/config/tools-log4j2.yaml|fileurl}}",
+        "-cp",
+        "{{root/libs/*|native}}"
+      ],
+      "java": {
+        "rules": [
+          {
+            "versionPrefix": "4.0.",
+            "minimum": 17
+          },
+          {
+            "versionPrefix": "4.1.",
+            "minimum": 17
+          }
+        ]
+      },
+      "switches": [
+        "kraft-format"
+      ]
+    },
+    "stop": {
+      "kind": "kill"
+    },
+    "extraPortSettings": [
+      "controllerPort"
+    ]
+  },
+  "versionProbe": {
+    "rootLevels": 3,
+    "method": {
+      "kind": "jarMember",
+      "directory": "libs",
+      "pattern": "^kafka_2\\.13-([0-9][a-zA-Z0-9.\\-]+)\\.jar$",
+      "member": "kafka/Kafka.class"
+    }
+  }
+}

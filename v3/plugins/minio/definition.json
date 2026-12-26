@@ -1,0 +1,79 @@
+{
+  "id": "minio",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "service",
+  "name": "MinIO",
+  "description": "本机 S3 对象存储，可导入 MinIO 或安装兼容的 Silo 发行版。",
+  "executables": [
+    "minio.exe",
+    "minio"
+  ],
+  "category": "storage",
+  "port": 9000,
+  "extraPorts": [
+    9001
+  ],
+  "download": {
+    "source": "pinned",
+    "label": "Silo · S3 对象存储",
+    "provider": "flyenv-silo",
+    "license": "AGPL-3.0",
+    "message": "下载源为 Silo 社区发行版。也可选择本地 MinIO 可执行程序。",
+    "releases": [
+      {
+        "version": "RELEASE.2026-08-04T00-00-00Z",
+        "platform": "win-x64",
+        "url": "https://github.com/pgsty/silo/releases/download/RELEASE.2026-08-04T00-00-00Z/minio_20260804000000.0.0_windows_amd64.tar.gz",
+        "sha256": "c2160a4ccbb80ce1d45f69cc35137cb5ba68f638cc2f86ebfb3d0523ce3e0d74"
+      }
+    ]
+  },
+  "service": {
+    "directories": [
+      "certs"
+    ],
+    "config": {
+      "file": "minio.env",
+      "template": "MINIO_ADDRESS=127.0.0.1:{{port}}\nMINIO_CONSOLE_ADDRESS=127.0.0.1:{{consolePort}}\nMINIO_VOLUMES={{data|json}}\n",
+      "settings": [
+        {
+          "key": "consolePort",
+          "type": "number",
+          "min": 1,
+          "max": 65535,
+          "default": 9001
+        }
+      ]
+    },
+    "extraPortSettings": [
+      "consolePort"
+    ],
+    "start": {
+      "switches": [
+        "session-credentials"
+      ],
+      "args": [
+        "server",
+        "--address",
+        "127.0.0.1:{{port}}",
+        "--console-address",
+        "127.0.0.1:{{consolePort}}",
+        "--certs-dir",
+        "{{home/certs|native}}",
+        "{{data|native}}"
+      ]
+    },
+    "stop": {
+      "kind": "kill"
+    }
+  },
+  "versionProbe": {
+    "rootLevels": 1,
+    "method": {
+      "kind": "command",
+      "flag": "--version",
+      "pattern": "(RELEASE\\.\\d{4}-\\d\\d-\\d\\dT\\d\\d-\\d\\d-\\d\\dZ)"
+    }
+  }
+}

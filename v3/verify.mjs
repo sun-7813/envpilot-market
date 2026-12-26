@@ -25,20 +25,30 @@ const release={format:3,sdk:{},packages:[]}
 for(const file of (await readdir("sdk")).filter(f=>!f.startsWith(".")&&f!=="node_modules").sort()){
   release.sdk[file]=digest(await load("sdk/"+file))
 }
+const dependencies=new Map()
+const existing=new Set([...Object.keys(profiles),"apache","caddy","kafka","mailpit","memcached","mongo",
+  "mysql","neo4j","nginx","postgres","qdrant","rabbitmq","redis","tomcat"])
 for(const dir of list){
-  assert.deepEqual(await readdir("plugins/"+dir),["App.tsx"])
+  const files=(await readdir("plugins/"+dir)).sort()
+  const raw=files.includes("definition.json")?await load("plugins/"+dir+"/definition.json"):undefined
+  assert.deepEqual(files,raw?["App.tsx","definition.json"]:["App.tsx"])
   const source=await read(dir)
-  const item=compile(source)
+  const item=compile(source,raw)
+  if(raw){
+    const d=JSON.parse(raw)
+    assert(existing.has(dir) || dir.startsWith(d.kind==="service"?"svc-":"runtime-"),"新软件须使用 svc- 或 runtime- 前缀")
+    dependencies.set(dir,d.requires??[])
+  }else if(item.view.service)dependencies.set(dir,[])
   assert.equal(item.id,"org.envpilot.v3."+dir)
   if(item.view.kind==="software" && !item.view.service){
-    assert(Object.hasOwn(profiles,dir),"新服务请用 svc- 模板；新增原生能力需要先在宿主登记")
-    assert.deepEqual(item.view.tasks,profiles[dir])
+    assert(raw,"缺少软件定义 "+dir)
+    assert.deepEqual(item.view.tasks,profiles[dir]??[])
   }
   const bytes=seal(item,privateKey)
   assert(verify(null,Buffer.concat([magic,bytes.subarray(102)]),publicKey,bytes.subarray(38,102)))
   assert(!verify(null,Buffer.concat([directory,bytes.subarray(102)]),publicKey,bytes.subarray(38,102)))
   assert.deepEqual(bytes,seal(item,privateKey))
-  release.packages.push({id:item.id,version:item.version,source:digest(source),content:digest(JSON.stringify(item))})
+  release.packages.push({id:item.id,version:item.version,source:digest(source+(raw??"")),content:digest(JSON.stringify(item))})
   if(dir==="http-codes"){
     const lookup=term=>item.view.rows.filter(r=>[r.code,r.label,r.hint].some(s=>s.includes(term)))
     assert(lookup("404").some(r=>r.code==="404"))
@@ -47,6 +57,17 @@ for(const dir of list){
     assert(lookup("请求").length>0)
   }
 }
+const resolved=new Set()
+function check(id,stack=new Set()){
+  if(resolved.has(id))return
+  assert(dependencies.has(id),"缺少软件依赖 "+id)
+  assert(!stack.has(id),"循环软件依赖 "+id)
+  stack.add(id)
+  for(const dep of dependencies.get(id))check(dep,stack)
+  stack.delete(id)
+  resolved.add(id)
+}
+for(const id of dependencies.keys())check(id)
 assert(list.length>0 && list.length<=1024)
 const revoked=JSON.parse(await load("withdrawn.json"))
 assert(Array.isArray(revoked)&&revoked.every(s=>typeof s==="string"&&/^[0-9a-f]{64}$/.test(s)))

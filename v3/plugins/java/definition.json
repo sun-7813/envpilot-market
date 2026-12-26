@@ -1,0 +1,13 @@
+{
+  "id": "java",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "Java",
+  "description": "选择 JDK，运行类、源码或 JAR。",
+  "executables": [
+    "java.exe",
+    "java"
+  ],
+  "bundled": true
+}

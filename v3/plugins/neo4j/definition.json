@@ -1,0 +1,103 @@
+{
+  "apiVersion": 3,
+  "id": "neo4j",
+  "version": "0.2.0",
+  "name": "Neo4j",
+  "description": "支持 Bolt 协议的图数据库",
+  "kind": "service",
+  "download": {
+    "source": "pinned",
+    "label": "Neo4j Community",
+    "provider": "neo4j",
+    "license": "GPL-3.0",
+    "message": "Neo4j 官方 Community 发行版；需选择兼容的 JDK 21。",
+    "releases": [
+      {
+        "version": "5.26.0",
+        "platform": "win-x64",
+        "url": "https://dist.neo4j.org/neo4j-community-5.26.0-windows.zip",
+        "sha256": "ea9c98111b72310dab8ae00b7ae4d43df59a1ea82a490579b886bffb3e30de8f"
+      }
+    ]
+  },
+  "executables": [
+    "neo4j.bat",
+    "neo4j"
+  ],
+  "category": "database",
+  "port": 7687,
+  "extraPorts": [
+    7474
+  ],
+  "requires": [
+    "java"
+  ],
+  "service": {
+    "config": {
+      "file": "neo4j.conf",
+      "template": "server.default_listen_address=127.0.0.1\nserver.default_advertised_address=127.0.0.1\nserver.bolt.listen_address=127.0.0.1:{{port}}\nserver.bolt.advertised_address=127.0.0.1:{{port}}\nserver.http.listen_address=127.0.0.1:{{httpPort}}\nserver.http.advertised_address=127.0.0.1:{{httpPort}}\nserver.directories.data={{data}}\nserver.directories.logs={{logs}}\nserver.directories.run={{home/run}}\nserver.directories.import={{home/import}}\nserver.directories.plugins={{home/plugins}}\nserver.memory.heap.initial_size=256m\nserver.memory.heap.max_size=512m\nserver.memory.pagecache.size=256m\ndbms.security.auth_enabled=true\ndbms.usage_report.enabled=false\n",
+      "settings": [
+        {
+          "type": "number",
+          "key": "httpPort",
+          "default": 7474,
+          "min": 1,
+          "max": 65535
+        }
+      ]
+    },
+    "start": {
+      "args": [
+        "-cp",
+        "{{root/lib/*|native}}",
+        "-Dbasedir={{root|native}}",
+        "org.neo4j.server.startup.Neo4jCommand",
+        "console"
+      ],
+      "env": {
+        "NEO4J_HOME": "{{root|native}}",
+        "NEO4J_CONF": "{{home/config|native}}"
+      },
+      "java": {
+        "rules": [
+          {
+            "versionPrefix": "5.26.",
+            "minimum": 21,
+            "maximum": 21
+          }
+        ]
+      }
+    },
+    "stop": {
+      "kind": "kill"
+    },
+    "extraPortSettings": [
+      "httpPort"
+    ],
+    "directories": [
+      "run",
+      "import",
+      "plugins"
+    ],
+    "asciiPaths": true,
+    "seedFiles": [
+      {
+        "from": "conf/server-logs.xml",
+        "to": "config/server-logs.xml"
+      },
+      {
+        "from": "conf/user-logs.xml",
+        "to": "config/user-logs.xml"
+      }
+    ]
+  },
+  "versionProbe": {
+    "rootLevels": 2,
+    "method": {
+      "kind": "jarMember",
+      "directory": "lib",
+      "pattern": "^neo4j-([0-9][a-zA-Z0-9.\\-]+)\\.jar$",
+      "member": "org/neo4j/server/CommunityEntryPoint.class"
+    }
+  }
+}

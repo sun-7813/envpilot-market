@@ -1,0 +1,50 @@
+{
+  "apiVersion": 1,
+  "id": "mailpit",
+  "version": "0.1.0",
+  "name": "Mailpit",
+  "description": "本地 SMTP 测试服务。",
+  "kind": "service",
+  "download": {
+    "source": "flyenv",
+    "installer": "binary"
+  },
+  "executables": [
+    "mailpit.exe",
+    "mailpit"
+  ],
+  "category": "web",
+  "port": 8025,
+  "extraPorts": [],
+  "environmentPrefix": "MP_",
+  "service": {
+    "config": {
+      "file": "mailpit.env",
+      "template": "MP_UI_BIND_ADDR={{bind}}:{{port}}\nMP_SMTP_BIND_ADDR={{bind}}:{{smtpPort}}\nMP_MAX_MESSAGES={{maxMessages}}\nMP_DATABASE={{data/mailpit.db|json}}\n",
+      "settings": [
+        {
+          "type": "number",
+          "key": "smtpPort",
+          "default": 1025,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "type": "number",
+          "key": "maxMessages",
+          "default": 500,
+          "min": 0,
+          "max": 100000
+        }
+      ],
+      "portPattern": "(?m)^\\s*MP_UI_BIND_ADDR\\s*=\\s*([^\\s#]+)"
+    },
+    "start": {
+      "envFromConfig": "MP_"
+    },
+    "stop": {
+      "kind": "kill"
+    },
+    "http": true
+  }
+}

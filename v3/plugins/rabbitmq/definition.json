@@ -1,0 +1,92 @@
+{
+  "apiVersion": 3,
+  "id": "rabbitmq",
+  "version": "0.2.0",
+  "name": "RabbitMQ",
+  "description": "消息队列服务",
+  "kind": "service",
+  "executables": [
+    "rabbitmq-server.bat",
+    "rabbitmq-server"
+  ],
+  "category": "cache",
+  "port": 5672,
+  "extraPorts": [],
+  "requires": [
+    "erlang"
+  ],
+  "service": {
+    "config": {
+      "file": "rabbitmq.conf",
+      "template": "listeners.tcp.default = {{bind}}:{{port}}\nmanagement.tcp.ip = 127.0.0.1\nmanagement.tcp.port = {{managementPort}}\ndefault_vhost = {{defaultVhost}}\nheartbeat = {{heartbeat}}\nvm_memory_high_watermark.relative = {{memoryWatermark}}\ndisk_free_limit.absolute = {{diskFreeMB}}MB\nchannel_max = {{channelMax}}\n",
+      "settings": [
+        {
+          "type": "number",
+          "key": "managementPort",
+          "default": 15672,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "type": "token",
+          "key": "defaultVhost",
+          "default": "/"
+        },
+        {
+          "type": "number",
+          "key": "heartbeat",
+          "default": 60,
+          "min": 1,
+          "max": 3600
+        },
+        {
+          "type": "decimal",
+          "key": "memoryWatermark",
+          "default": 0.6,
+          "min": 0.1,
+          "max": 0.9
+        },
+        {
+          "type": "number",
+          "key": "diskFreeMB",
+          "default": 1024,
+          "min": 50,
+          "max": 1048576
+        },
+        {
+          "type": "number",
+          "key": "channelMax",
+          "default": 2047,
+          "min": 1,
+          "max": 65535
+        }
+      ],
+      "portPattern": "(?m)^\\s*listeners\\.tcp\\.[\\w-]+\\s*=\\s*([^\\s#]+)",
+      "linePatterns": [
+        "^[A-Za-z0-9._-]+\\s*=\\s*\\S"
+      ]
+    },
+    "start": {
+      "env": {
+        "RABBITMQ_BASE": "{{home|native}}",
+        "RABBITMQ_CONFIG_FILE": "{{config|native}}",
+        "RABBITMQ_LOG_BASE": "{{logs|native}}",
+        "RABBITMQ_MNESIA_BASE": "{{data|native}}",
+        "RABBITMQ_NODENAME": "envpilot@localhost",
+        "RABBITMQ_ENABLED_PLUGINS_FILE": "{{home/config/enabled_plugins|native}}"
+      },
+      "files": [
+        {
+          "path": "config/enabled_plugins",
+          "content": "[rabbitmq_management].\n"
+        }
+      ],
+      "runtimes": [
+        "erlang"
+      ]
+    },
+    "stop": {
+      "kind": "kill"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "uv",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "uv",
+  "description": "为 Python 项目创建虚拟环境并同步依赖。",
+  "executables": [
+    "uv.exe",
+    "uv"
+  ],
+  "tool": true,
+  "download": {
+    "source": "metadata"
+  }
+}

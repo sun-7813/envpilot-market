@@ -1,0 +1,17 @@
+{
+  "id": "rust",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "Rust",
+  "description": "选择 Rust 工具链及 Cargo 编译配置。",
+  "executables": [
+    "rustc.exe",
+    "rustc"
+  ],
+  "download": {
+    "source": "flyenv",
+    "layout": "rust-toolchain"
+  },
+  "bundled": true
+}

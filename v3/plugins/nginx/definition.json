@@ -1,0 +1,156 @@
+{
+  "apiVersion": 1,
+  "id": "nginx",
+  "version": "0.1.0",
+  "name": "Nginx",
+  "description": "高性能 Web 服务器",
+  "kind": "service",
+  "executables": [
+    "nginx.exe",
+    "nginx"
+  ],
+  "category": "web",
+  "port": 80,
+  "extraPorts": [
+    443
+  ],
+  "service": {
+    "config": {
+      "file": "nginx.conf",
+      "template": "daemon off;\nworker_processes {{workers}};\npid {{home/nginx.pid|json}};\nerror_log {{logs/error.log|json}};\nevents { worker_connections {{workerConnections}}; }\nhttp {\n  include {{home/config/mime.types|json}};\n  default_type application/octet-stream;\n  sendfile {{sendfile}};\n  keepalive_timeout {{keepalive}};\n  client_max_body_size {{maxBodyMB}}m;\n  gzip {{gzip}};\n  access_log {{accessLog}};\n  server { listen 127.0.0.1:{{port}} default_server; server_name _; return 404; }\n  include {{home/sites-enabled/*.conf|json}};\n}\n",
+      "settings": [
+        {
+          "type": "choice",
+          "key": "workers",
+          "default": "auto",
+          "choices": [
+            "auto",
+            "1",
+            "2",
+            "4",
+            "8",
+            "16"
+          ]
+        },
+        {
+          "type": "number",
+          "key": "workerConnections",
+          "default": 1024,
+          "min": 64,
+          "max": 65536
+        },
+        {
+          "type": "bool",
+          "key": "sendfile",
+          "default": true,
+          "on": "on",
+          "off": "off"
+        },
+        {
+          "type": "number",
+          "key": "keepalive",
+          "default": 65,
+          "min": 0,
+          "max": 3600
+        },
+        {
+          "type": "number",
+          "key": "maxBodyMB",
+          "default": 32,
+          "min": 1,
+          "max": 10240
+        },
+        {
+          "type": "bool",
+          "key": "gzip",
+          "default": true,
+          "on": "on",
+          "off": "off"
+        },
+        {
+          "type": "bool",
+          "key": "accessLog",
+          "default": true,
+          "on": "{{logs/access.log|json}}",
+          "off": "off"
+        }
+      ],
+      "portPattern": "(?m)\\blisten\\s+([^\\s;]+)",
+      "requirePatterns": [
+        {
+          "pattern": "(?m)^\\s*daemon\\s+off\\s*;",
+          "message": "EnvPilot 托管 Nginx 必须保留 daemon off;，以确保停止时回收整个进程组"
+        }
+      ],
+      "windowsPaths": [
+        {
+          "directive": "pid",
+          "path": "nginx.pid",
+          "relative": "nginx.pid"
+        },
+        {
+          "directive": "error_log",
+          "path": "logs/error.log",
+          "relative": "logs/error.log"
+        },
+        {
+          "directive": "access_log",
+          "path": "logs/access.log",
+          "relative": "logs/access.log"
+        },
+        {
+          "directive": "include",
+          "path": "config/mime.types",
+          "relative": "mime.types"
+        },
+        {
+          "directive": "include",
+          "path": "sites-enabled/*.conf",
+          "relative": "../sites-enabled/*.conf"
+        }
+      ],
+      "check": [
+        "-t"
+      ]
+    },
+    "invocation": {
+      "args": [
+        "-p",
+        "{{home}}/",
+        "-c",
+        "{{config}}"
+      ],
+      "windowsArgs": [
+        "-p",
+        "./",
+        "-c",
+        "{{config|rel}}"
+      ]
+    },
+    "stop": {
+      "kind": "command",
+      "args": [
+        "-s",
+        "quit"
+      ]
+    },
+    "reload": {
+      "args": [
+        "-s",
+        "reload"
+      ],
+      "timeoutSecs": 15
+    },
+    "directories": [
+      "sites-enabled",
+      "temp"
+    ],
+    "seedFiles": [
+      {
+        "from": "conf/mime.types",
+        "to": "config/mime.types",
+        "fallback": "types { text/html html htm; text/css css; application/javascript js mjs; application/json json; image/svg+xml svg; image/png png; image/jpeg jpg jpeg; }\n"
+      }
+    ]
+  }
+}
