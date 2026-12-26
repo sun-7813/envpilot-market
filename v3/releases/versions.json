@@ -1,0 +1,66 @@
+{
+  "org.envpilot.v3.bun": {
+    "version": "1.0.0",
+    "content": "c6cf72c9774b68f68a1511f3eb406ba8141f1431931df1f24aa7baa9231870db"
+  },
+  "org.envpilot.v3.erlang": {
+    "version": "1.0.0",
+    "content": "b56c1740191320bfaf69cd739f32a8f149ddadb3b29471e2ccadbab3dedadf22"
+  },
+  "org.envpilot.v3.flutter": {
+    "version": "1.0.0",
+    "content": "8d337f82f04e5598a6f4975554ca317561e672120e97911495c0f271693fa470"
+  },
+  "org.envpilot.v3.go": {
+    "version": "1.0.0",
+    "content": "f79c37b746af46042a3316f12741a6af1d74e034a404a254ff5735269c888cbc"
+  },
+  "org.envpilot.v3.http-codes": {
+    "version": "1.0.0",
+    "content": "828b74cef2a8e3af48a576d165cb566750c612632f11c25ff336879b0b38cba5"
+  },
+  "org.envpilot.v3.java": {
+    "version": "1.0.0",
+    "content": "62ab725ce7060022a9bbdcbc12fbf37aa0c5526164046ff2babbedb746fe3a59"
+  },
+  "org.envpilot.v3.lookup-ports": {
+    "version": "1.0.0",
+    "content": "b7718b177fcb228c9b53c57a2786e8a725cdf7a8f0e410f05e2a4e9e6149df18"
+  },
+  "org.envpilot.v3.maven": {
+    "version": "1.0.0",
+    "content": "f12110fac1e26e6641901c669bba8da88f1877bb836f12d065c9946e7da0500a"
+  },
+  "org.envpilot.v3.miniconda": {
+    "version": "1.0.0",
+    "content": "7621ad34230d2fe58fbd9ecfd5db5cc8a0196d192615bd61f7213272996b1188"
+  },
+  "org.envpilot.v3.minio": {
+    "version": "1.0.0",
+    "content": "15c642de0d6b5863fe9af54e56f0ba8203e7cf66ec143a0aadba921dfffc4216"
+  },
+  "org.envpilot.v3.node": {
+    "version": "1.0.0",
+    "content": "b169f41d7e47c816bdca2fc4b9496dbdb98f4440247d8b6c327565b6fb677d67"
+  },
+  "org.envpilot.v3.php": {
+    "version": "1.0.0",
+    "content": "a39e559d08318ca7609b756e9e8788b031ec5fa6e8ff40f94274ee8b317e4e1b"
+  },
+  "org.envpilot.v3.python": {
+    "version": "1.0.0",
+    "content": "f117761ff200bfab01b905394d38de3564f26d4b5160bf3307909a860e29bd46"
+  },
+  "org.envpilot.v3.rust": {
+    "version": "1.0.0",
+    "content": "b149052edb496f5e2116fd7ecb9dc8d2877dc0094c3bc8182f4a4e97491bf39b"
+  },
+  "org.envpilot.v3.rustfs": {
+    "version": "1.0.0",
+    "content": "f1392f8931211934dde98199defd6f07b779138d86d6edbdeb4524ebbc2100aa"
+  },
+  "org.envpilot.v3.uv": {
+    "version": "1.0.0",
+    "content": "468224185447143a15c3114f763bfb09f8e54c224f68e903bebe8a7a626742cc"
+  }
+}
