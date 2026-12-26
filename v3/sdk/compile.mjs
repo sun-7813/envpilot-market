@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import ts from "typescript"
 export {magic,directory,digest,seal} from "./seal.mjs"
 const fits=(value,max)=>!value||Buffer.byteLength(value)<=max
-const sdk=new Set(["Lookup","Entry","Software","Tab","Worker","Task","Utility"])
+const sdk=new Set(["Lookup","Entry","Software","Tab","Worker","Task","Utility","Workbench"])
 
 function fields(node,allow,imports) {
   const tag=node.tagName.getText()
@@ -19,7 +19,7 @@ function fields(node,allow,imports) {
   return result
 }
 
-export function compile(text) {
+export function compile(text, definition) {
   const file=ts.createSourceFile("App.tsx",text,ts.ScriptTarget.ESNext,true,ts.ScriptKind.TSX)
   assert.equal(file.parseDiagnostics.length,0,"TSX 语法错误")
   assert.equal(file.statements.length,2,"只允许导入模板和导出单个根组件")
@@ -36,9 +36,10 @@ export function compile(text) {
   while(ts.isParenthesizedExpression(root))root=root.expression
   assert(ts.isJsxElement(root),"请直接导出 NSH 模板")
   const tag=root.openingElement.tagName.getText()
-  assert(["Software","Lookup","Worker","Utility"].includes(tag),"不支持的页面模板")
+  assert(["Software","Lookup","Worker","Utility","Workbench"].includes(tag),"不支持的页面模板")
   const common=["title","id","summary","version"]
   const meta=fields(root.openingElement,common.concat(tag==="Software"?["profile","tasks","mode","port","release","url","sha256"]:tag==="Lookup"?["directoryTitle"]:tag==="Utility"?["capability"]:[]),imports)
+  assert(definition===undefined || tag==="Software","只有软件插件可携带软件定义")
   const {id,title,version,summary}=meta
   assert(fits(meta.directoryTitle,192) && fits(summary,1000) && fits(title,meta.mode?100:192))
   assert(common.every(k=>!!meta[k]) && /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}$/.test(id) &&
@@ -56,6 +57,13 @@ export function compile(text) {
     children.push(Object.fromEntries(attrs.map(key=>[key,row[key]])))
   }
   assert(children.length>0 && children.length<=(tag==="Software"?8:2000))
+  if(tag==="Workbench"){
+    const capability=id.slice("org.envpilot.v3.workbench-".length)
+    const counts={docker:1,http:2,ssh:2,assistant:1}
+    assert(id==="org.envpilot.v3.workbench-"+capability && Object.hasOwn(counts,capability))
+    assert(children.length===counts[capability]&&children.every(t=>fits(t.label,90)&&fits(t.text,300)))
+    return {format:3,sdkMajor:3,engine:"nsh-0.10.1",id,title,version,summary,view:{kind:"workbench",capability,tabs:children}}
+  }
   if(tag==="Worker"||tag==="Utility"){
     assert((!id.startsWith("org.envpilot.") || (tag==="Utility" && /^org\.envpilot\.v3\.tool-[a-z][a-z0-9-]*$/.test(id)))&&children.length===1,"模板只接受一个任务，不能使用宿主保留身份")
     const capability=meta.capability
@@ -70,7 +78,17 @@ export function compile(text) {
   if(tag==="Software") {
     assert(meta.profile && id==="org.envpilot.v3."+meta.profile)
     const {mode,port,release,url,sha256}=meta
-    if(meta.profile.startsWith("svc-")){
+    if(definition!==undefined){
+      const d=JSON.parse(definition)
+      assert(!mode&&!port&&!release&&!url&&!sha256&&d.id===meta.profile)
+      assert(/^[a-z][a-z0-9-]{0,39}$/.test(d.id)&&["service","runtime"].includes(d.kind))
+      assert(d.name && d.description && [1,2,3].includes(d.apiVersion))
+      assert(Array.isArray(d.executables)&&d.executables.length&&d.executables.every(x=>/^[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9]+)?$/.test(x)))
+      assert((d.kind==="service")===!!d.service && (!d.service||d.port>0&&d.port<=65535))
+      assert(!d.requires||Array.isArray(d.requires)&&d.requires.every(x=>x!==d.id&&/^[a-z][a-z0-9-]*$/.test(x)))
+      view.definition=JSON.stringify(d)
+      assert(fits(view.definition,256*1024))
+    } else if(meta.profile.startsWith("svc-")){
       assert(/^svc-[a-z][a-z0-9-]{0,39}$/.test(meta.profile) && !meta.tasks)
       const validName=value=>!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(value) && !value.endsWith(".")
       assert(validName(meta.profile.slice(4)))

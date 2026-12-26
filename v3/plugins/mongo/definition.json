@@ -1,0 +1,80 @@
+{
+  "apiVersion": 1,
+  "id": "mongo",
+  "version": "0.1.0",
+  "name": "MongoDB",
+  "description": "文档型数据库",
+  "kind": "service",
+  "download": {
+    "source": "flyenv",
+    "app": "mongodb"
+  },
+  "executables": [
+    "mongod.exe",
+    "mongod"
+  ],
+  "category": "database",
+  "port": 27017,
+  "extraPorts": [],
+  "service": {
+    "bootstrap": "mongo",
+    "config": {
+      "file": "mongod.conf",
+      "template": "net:\n  bindIp: {{bind}}\n  port: {{port}}\nstorage:\n  dbPath: {{data|json}}\n  directoryPerDB: {{directoryPerDB}}\n  wiredTiger:\n    engineConfig:\n      cacheSizeGB: {{cacheSizeGB}}\n    collectionConfig:\n      blockCompressor: {{compressor}}\nsystemLog:\n  destination: file\n  path: {{logs/mongod.log|json}}\n  logAppend: {{logAppend}}\n",
+      "check": [
+        "--config",
+        "{{config|native}}",
+        "--outputConfig"
+      ],
+      "settings": [
+        {
+          "type": "bool",
+          "key": "directoryPerDB",
+          "default": false,
+          "on": "true",
+          "off": "false"
+        },
+        {
+          "type": "decimal",
+          "key": "cacheSizeGB",
+          "default": 1,
+          "min": 0.256,
+          "max": 10000
+        },
+        {
+          "type": "choice",
+          "key": "compressor",
+          "default": "snappy",
+          "choices": [
+            "snappy",
+            "zstd",
+            "zlib",
+            "none"
+          ]
+        },
+        {
+          "type": "bool",
+          "key": "logAppend",
+          "default": true,
+          "on": "true",
+          "off": "false"
+        }
+      ],
+      "portPattern": "(?m)^\\s*port\\s*:\\s*([^\\s#]+)",
+      "rejectPatterns": [
+        "^fork\\s*:\\s*true\\b"
+      ],
+      "rejectMessage": "EnvPilot 托管 MongoDB 不能设置 processManagement.fork: true"
+    },
+    "start": {
+      "args": [
+        "--config",
+        "{{config|native}}"
+      ]
+    },
+    "stop": {
+      "kind": "protocol",
+      "protocol": "mongo"
+    }
+  }
+}

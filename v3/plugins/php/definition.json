@@ -1,0 +1,12 @@
+{
+  "id": "php",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "PHP",
+  "description": "管理解释器和本地 HTTP 开发服务器。",
+  "executables": [
+    "php.exe",
+    "php"
+  ]
+}

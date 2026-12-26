@@ -1,0 +1,23 @@
+{
+  "id": "bun",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "Bun",
+  "description": "运行 TypeScript 脚本，管理项目依赖与开发服务。",
+  "executables": [
+    "bun.exe",
+    "bun"
+  ],
+  "environmentPrefix": "BUN_",
+  "launch": {
+    "runtimePrefix": [
+      "run",
+      "--bun"
+    ],
+    "dependencyArgs": [
+      "install"
+    ],
+    "environment": {}
+  }
+}

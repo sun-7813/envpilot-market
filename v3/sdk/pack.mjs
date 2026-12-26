@@ -19,9 +19,14 @@ async function app(dir){
   const file=join(dir,"App.tsx")
   const meta=await lstat(file)
   assert(meta.isFile() && meta.size<=1024*1024)
-  const result=compile(await readFile(file,"utf8"))
+  const definition=files.includes("definition.json")?join(dir,"definition.json"):undefined
+  if(definition){
+    const stat=await lstat(definition)
+    assert(stat.isFile()&&stat.size<=512*1024)
+  }
+  const result=compile(await readFile(file,"utf8"),definition?await readFile(definition,"utf8"):undefined)
   const worker=result.view.kind==="worker"
-  assert.deepEqual(files.sort(),worker?["App.tsx","main.rs"]:["App.tsx"],"禁止附带其他文件")
+  assert.deepEqual(files.sort(),worker?["App.tsx","main.rs"]:definition?["App.tsx","definition.json"]:["App.tsx"],"禁止附带其他文件")
   if(worker){
     assert(op==="pack-worker","含 Rust 源码的包请先审查，再显式运行 pack-worker")
     Object.assign(result.view,await buildWorker(dir))

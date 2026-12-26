@@ -1,0 +1,93 @@
+{
+  "apiVersion": 3,
+  "id": "tomcat",
+  "version": "0.2.0",
+  "name": "Tomcat",
+  "description": "Java Web 应用服务器与 WAR 部署",
+  "kind": "service",
+  "download": {
+    "source": "pinned",
+    "label": "Apache Software Foundation",
+    "provider": "apache",
+    "license": "Apache-2.0",
+    "message": "Apache 官方 Windows x64 发行版，安装时校验官方 SHA-512。实例需选择 JDK 11 或更高版本。",
+    "releases": [
+      {
+        "version": "10.1.62",
+        "platform": "win-x64",
+        "url": "https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62-windows-x64.zip",
+        "sha512": "3fd930559c04e22f6bf5b3ac8c6cb7417469c640f474287c0e18a49a9d9f5933e0d655ca5b8754cc02f7cd11a2a8474f8b28b5840e996fc88ba73c9a04e87754"
+      }
+    ]
+  },
+  "executables": [
+    "catalina.bat",
+    "catalina.sh"
+  ],
+  "category": "web",
+  "port": 8080,
+  "extraPorts": [],
+  "requires": [
+    "java"
+  ],
+  "service": {
+    "config": {
+      "file": "server.xml",
+      "dir": "conf",
+      "header": "",
+      "template": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Server port=\"-1\">\n<Service name=\"Catalina\">\n<Connector address=\"127.0.0.1\" port=\"{{port}}\" protocol=\"HTTP/1.1\" />\n<Engine name=\"Catalina\" defaultHost=\"localhost\">\n<Host name=\"localhost\" appBase=\"webapps\" unpackWARs=\"true\" autoDeploy=\"true\" />\n</Engine>\n</Service>\n</Server>\n"
+    },
+    "start": {
+      "args": [
+        "-Dcatalina.home={{root|native}}",
+        "-Dcatalina.base={{home|native}}",
+        "-Djava.io.tmpdir={{home/temp|native}}",
+        "-Djava.util.logging.config.file={{home/conf/logging.properties|native}}",
+        "-Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager",
+        "-classpath",
+        "{{root/bin/bootstrap.jar|native}}{{sep}}{{root/bin/tomcat-juli.jar|native}}",
+        "org.apache.catalina.startup.Bootstrap",
+        "start"
+      ],
+      "java": {
+        "rules": [
+          {
+            "versionPrefix": "9.",
+            "minimum": 8
+          },
+          {
+            "versionPrefix": "10.1.",
+            "minimum": 11
+          },
+          {
+            "versionPrefix": "11.",
+            "minimum": 17
+          }
+        ]
+      }
+    },
+    "stop": {
+      "kind": "kill"
+    },
+    "directories": [
+      "webapps",
+      "work"
+    ],
+    "seedDirs": [
+      {
+        "from": "conf",
+        "to": "conf"
+      }
+    ],
+    "warDir": "webapps"
+  },
+  "versionProbe": {
+    "rootLevels": 2,
+    "method": {
+      "kind": "jarProperty",
+      "file": "lib/catalina.jar",
+      "member": "org/apache/catalina/util/ServerInfo.properties",
+      "prefix": "server.info=Apache Tomcat/"
+    }
+  }
+}

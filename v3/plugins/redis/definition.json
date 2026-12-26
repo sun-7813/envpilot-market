@@ -1,0 +1,101 @@
+{
+  "apiVersion": 1,
+  "id": "redis",
+  "version": "0.1.0",
+  "name": "Redis",
+  "description": "内存数据存储",
+  "kind": "service",
+  "executables": [
+    "redis-server.exe",
+    "redis-server"
+  ],
+  "category": "cache",
+  "port": 6379,
+  "extraPorts": [],
+  "bundled": true,
+  "service": {
+    "config": {
+      "file": "redis.conf",
+      "template": "bind {{bind}}\nport {{port}}\ndaemonize no\ndir {{data|json}}\nlogfile \"\"\nprotected-mode {{protectedMode}}\ndatabases {{databases}}\nmaxmemory {{maxmemoryMB}}mb\nmaxmemory-policy {{maxmemoryPolicy}}\nappendonly {{appendonly}}\nappendfsync {{appendfsync}}\ntimeout {{timeout}}\n",
+      "settings": [
+        {
+          "type": "bool",
+          "key": "protectedMode",
+          "default": true,
+          "on": "yes",
+          "off": "no"
+        },
+        {
+          "type": "number",
+          "key": "databases",
+          "default": 16,
+          "min": 1,
+          "max": 64
+        },
+        {
+          "type": "number",
+          "key": "maxmemoryMB",
+          "default": 256,
+          "min": 0,
+          "max": 1048576
+        },
+        {
+          "type": "choice",
+          "key": "maxmemoryPolicy",
+          "default": "allkeys-lru",
+          "choices": [
+            "noeviction",
+            "allkeys-lru",
+            "allkeys-lfu",
+            "volatile-lru",
+            "volatile-lfu",
+            "allkeys-random",
+            "volatile-random",
+            "volatile-ttl"
+          ]
+        },
+        {
+          "type": "bool",
+          "key": "appendonly",
+          "default": true,
+          "on": "yes",
+          "off": "no"
+        },
+        {
+          "type": "choice",
+          "key": "appendfsync",
+          "default": "everysec",
+          "choices": [
+            "everysec",
+            "always",
+            "no"
+          ]
+        },
+        {
+          "type": "number",
+          "key": "timeout",
+          "default": 0,
+          "min": 0,
+          "max": 86400
+        }
+      ],
+      "portPattern": "(?m)^\\s*port\\s+([^\\s#]+)",
+      "linePatterns": [
+        "^[A-Za-z0-9-]+\\s+\\S"
+      ],
+      "rejectPatterns": [
+        "^daemonize\\s+(?:[^n\\s]\\S*|n(?:[^o\\s]\\S*)?(?:\\s|$)|no\\S+)"
+      ]
+    },
+    "start": {
+      "args": [
+        "config/redis.conf"
+      ]
+    },
+    "stop": {
+      "kind": "protocol",
+      "protocol": "redis"
+    },
+    "bootstrap": "redis"
+  }
+}

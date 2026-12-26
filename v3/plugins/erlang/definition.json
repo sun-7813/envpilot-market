@@ -1,0 +1,13 @@
+{
+  "id": "erlang",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "Erlang",
+  "description": "为消息队列等服务提供 Erlang/OTP 环境。",
+  "executables": [
+    "erl.exe",
+    "erl"
+  ],
+  "tool": true
+}

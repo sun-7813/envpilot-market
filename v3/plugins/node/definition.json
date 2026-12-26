@@ -1,0 +1,15 @@
+{
+  "id": "node",
+  "apiVersion": 3,
+  "version": "0.4.0",
+  "kind": "runtime",
+  "name": "Node.js",
+  "description": "管理 Node.js 发行版本与 npm、pnpm、Yarn 项目。",
+  "executables": [
+    "node.exe",
+    "node"
+  ],
+  "download": {
+    "source": "node-dist"
+  }
+}
