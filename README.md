@@ -1,6 +1,6 @@
 # EnvPilot 原生插件目录
 
-面向 EnvPilot 0.4.0 及后续支持 v3 的 Windows x64 桌面。14 个插件分别提供 11 种运行时、uv、MinIO 和 HTTP 状态码速查。
+面向 EnvPilot 0.4.0 及后续支持 v3 的 Windows x64 桌面。15 个插件分别提供 11 种运行时、uv、MinIO、RustFS 和 HTTP 状态码速查。
 
 - [查看原生插件源码](v3/plugins/)
 - [使用 NSH SDK](v3/README.md)

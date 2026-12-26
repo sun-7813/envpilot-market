@@ -8,7 +8,7 @@ const lf=text=>text.replace(/\r\n/g,"\n")
 const load=async name=>lf(await readFile(name,"utf8"))
 const read=async dir=>load("plugins/"+dir+"/App.tsx")
 // The legacy publisher copied executable packages to the site root. Refuse
-// a stale checkout before verifying the 14 reviewed v3 source trees.
+// a stale checkout before verifying the 15 reviewed v3 source trees.
 const root=await readdir("..")
 assert(!root.some(name=>name.toLowerCase()==="index.json"),"Remove the retired market index")
 const oldFile=/\.(?:epp|envp|ep-local|nshc)$/i
@@ -41,7 +41,7 @@ for(const dir of list){
     assert(lookup("请求").length>0)
   }
 }
-assert.equal(release.packages.length,14)
+assert.equal(release.packages.length,15)
 if(process.argv[2]==="--record")await writeFile("review.json",JSON.stringify(release,null,2)+"\n")
 else assert.deepEqual(JSON.parse(await load("review.json")),release,"review sources, SDK and payloads before recording a change")
 console.log("Checked",release.packages.length,"v3 packages and pinned SDK sources")

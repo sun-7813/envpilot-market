@@ -88,6 +88,12 @@
       "content": "b149052edb496f5e2116fd7ecb9dc8d2877dc0094c3bc8182f4a4e97491bf39b"
     },
     {
+      "id": "org.envpilot.v3.rustfs",
+      "version": "1.0.0",
+      "source": "d3215c25f602b4e98b9b670428204544f511c604d093590aeb7fdb080f9e1392",
+      "content": "f1392f8931211934dde98199defd6f07b779138d86d6edbdeb4524ebbc2100aa"
+    },
+    {
       "id": "org.envpilot.v3.uv",
       "version": "1.0.0",
       "source": "d1c4d8e7359874a06500c0d4e931276c25e3040352e502480d36fba6bce1e71e",
