@@ -1,66 +1,138 @@
 {
   "org.envpilot.v3.bun": {
-    "version": "1.0.0",
-    "content": "c6cf72c9774b68f68a1511f3eb406ba8141f1431931df1f24aa7baa9231870db"
+    "version": "1.1.0",
+    "content": "cbc9920b2e2c7a7b99a994e58bc83908af25d1c95e4a15b32a98b704f964f8d0"
   },
   "org.envpilot.v3.erlang": {
-    "version": "1.0.0",
-    "content": "b56c1740191320bfaf69cd739f32a8f149ddadb3b29471e2ccadbab3dedadf22"
+    "version": "1.1.0",
+    "content": "8568353f876116d389c90c7b120a1cc0b3f4c72a5cf1972cd457de0ebe0ac8f8"
   },
   "org.envpilot.v3.flutter": {
-    "version": "1.0.0",
-    "content": "8d337f82f04e5598a6f4975554ca317561e672120e97911495c0f271693fa470"
+    "version": "1.1.0",
+    "content": "bf69328dc74be0e1f17c657c5253c2d04741c26a5695c56f09371bda9d4fbac6"
   },
   "org.envpilot.v3.go": {
-    "version": "1.0.0",
-    "content": "f79c37b746af46042a3316f12741a6af1d74e034a404a254ff5735269c888cbc"
+    "version": "1.1.0",
+    "content": "e0ad8c7caef55c0d4ecd1389ff92c90b8ffce688e7a94d3a1d62b86da97959c5"
   },
   "org.envpilot.v3.http-codes": {
     "version": "1.0.0",
     "content": "828b74cef2a8e3af48a576d165cb566750c612632f11c25ff336879b0b38cba5"
   },
   "org.envpilot.v3.java": {
-    "version": "1.0.0",
-    "content": "62ab725ce7060022a9bbdcbc12fbf37aa0c5526164046ff2babbedb746fe3a59"
+    "version": "1.1.0",
+    "content": "fee849cd7d1fc7cc2e951591578353195de20d4e7a6be4102d7ae829c4a0da36"
   },
   "org.envpilot.v3.lookup-ports": {
     "version": "1.0.0",
     "content": "b7718b177fcb228c9b53c57a2786e8a725cdf7a8f0e410f05e2a4e9e6149df18"
   },
   "org.envpilot.v3.maven": {
-    "version": "1.0.0",
-    "content": "f12110fac1e26e6641901c669bba8da88f1877bb836f12d065c9946e7da0500a"
+    "version": "1.1.0",
+    "content": "94bcac8427adb681bc55a2e01e0a4f9434b58096138993d7fc65520bbad8fdf0"
   },
   "org.envpilot.v3.miniconda": {
-    "version": "1.0.0",
-    "content": "7621ad34230d2fe58fbd9ecfd5db5cc8a0196d192615bd61f7213272996b1188"
+    "version": "1.1.0",
+    "content": "bb7890317d4718301899ff416179b2799219bd4179f9fc9034f4a9fc6b795b52"
   },
   "org.envpilot.v3.minio": {
-    "version": "1.0.0",
-    "content": "15c642de0d6b5863fe9af54e56f0ba8203e7cf66ec143a0aadba921dfffc4216"
+    "version": "1.1.0",
+    "content": "19a2728041a5bbdf1b8d32b300fbdafcdc62153e86d17582621bbdaf07d5cad4"
   },
   "org.envpilot.v3.node": {
-    "version": "1.0.0",
-    "content": "b169f41d7e47c816bdca2fc4b9496dbdb98f4440247d8b6c327565b6fb677d67"
+    "version": "1.1.0",
+    "content": "42d1faaedcbb91f7678f8afa7a5fd232147193c8360cbb33f3ee7a045979515d"
   },
   "org.envpilot.v3.php": {
-    "version": "1.0.0",
-    "content": "a39e559d08318ca7609b756e9e8788b031ec5fa6e8ff40f94274ee8b317e4e1b"
+    "version": "1.1.0",
+    "content": "f7d122bece52b610fefa2d977e0cf5841f4625ed284b15e99ba9457b4c0bfebd"
   },
   "org.envpilot.v3.python": {
-    "version": "1.0.0",
-    "content": "f117761ff200bfab01b905394d38de3564f26d4b5160bf3307909a860e29bd46"
+    "version": "1.1.0",
+    "content": "13f238379f1e66e58d2257417109d5ccaa4530c844cb4c0301529030adb58539"
   },
   "org.envpilot.v3.rust": {
-    "version": "1.0.0",
-    "content": "b149052edb496f5e2116fd7ecb9dc8d2877dc0094c3bc8182f4a4e97491bf39b"
+    "version": "1.1.0",
+    "content": "6e710c73b3ea1b4b92f9b26b78f00283ca31975987642ac3b867e0691237b57a"
   },
   "org.envpilot.v3.rustfs": {
-    "version": "1.0.0",
-    "content": "f1392f8931211934dde98199defd6f07b779138d86d6edbdeb4524ebbc2100aa"
+    "version": "1.1.0",
+    "content": "db3cc55e0801bd0d7faf9898c3518361e94350dd165213f6e65735504ee90819"
   },
   "org.envpilot.v3.uv": {
+    "version": "1.1.0",
+    "content": "b648bd0a6e9644b593238c0fe893b82c440bb415d1ab04fa163e5835cf797601"
+  },
+  "org.envpilot.v3.apache": {
     "version": "1.0.0",
-    "content": "468224185447143a15c3114f763bfb09f8e54c224f68e903bebe8a7a626742cc"
+    "content": "9ebf19e388b1f1b5461bf8f6b36da78586164d707453803cda6eedc4b44f31f2"
+  },
+  "org.envpilot.v3.caddy": {
+    "version": "1.0.0",
+    "content": "cd953ea86177219c3a4fd91bc63b23bf8a4202517319de3e41d9fc511ee13ce3"
+  },
+  "org.envpilot.v3.kafka": {
+    "version": "1.0.0",
+    "content": "c20c07e3202d903c046aff330056b3a278b7a76ef8147703459a7b18a270c907"
+  },
+  "org.envpilot.v3.mailpit": {
+    "version": "1.0.0",
+    "content": "94c854522a2ee1e2c39817fcb1d5f7e986c05c2d74952b89045f1ab8e7424821"
+  },
+  "org.envpilot.v3.memcached": {
+    "version": "1.0.0",
+    "content": "9abe64187b17549010d153526c0abe23fad48f0dfc8174ce0b923fa5708ba43e"
+  },
+  "org.envpilot.v3.mongo": {
+    "version": "1.0.0",
+    "content": "f414afee9895f4b5c904f3e248e0a88c6f3234674a7c88757f4d022752e20b47"
+  },
+  "org.envpilot.v3.mysql": {
+    "version": "1.0.0",
+    "content": "c3b478cf4d666db2591312bf3e1635b011b1fd8165f9873eed0797e005eecf83"
+  },
+  "org.envpilot.v3.neo4j": {
+    "version": "1.0.0",
+    "content": "e7d9582042a566f01a997ae2318c9b121a82aafb281241ba38a257a400ccc5a9"
+  },
+  "org.envpilot.v3.nginx": {
+    "version": "1.0.0",
+    "content": "a478c5a8a1a05dceca6c6dd579293050d3f996cca73c3cd6912f9fbbd572783e"
+  },
+  "org.envpilot.v3.postgres": {
+    "version": "1.0.0",
+    "content": "19bd9239f40439a0984db69bc32b2580cca730b56020417d9644a93e0043c942"
+  },
+  "org.envpilot.v3.qdrant": {
+    "version": "1.0.0",
+    "content": "a8e3f1ba8300982c01435fd6a254d272422063b7080d1c0eb6cd55d622a25d3a"
+  },
+  "org.envpilot.v3.rabbitmq": {
+    "version": "1.0.0",
+    "content": "c4e937ca131cd006194aa4b5d4f8c24c69a35e4a092e0f810b66dc1e1ab967bb"
+  },
+  "org.envpilot.v3.redis": {
+    "version": "1.0.0",
+    "content": "be310f3f3bf12172522dd28e3cab2425ac1c45e81fbffae8e1c92905ab237f08"
+  },
+  "org.envpilot.v3.tomcat": {
+    "version": "1.0.0",
+    "content": "43aca696dc26e64b0586671777208ffb805fc9932d81b2937f4edbcef8e98331"
+  },
+  "org.envpilot.v3.workbench-assistant": {
+    "version": "1.0.0",
+    "content": "ed0c405c7760e149667ab7409be0b1d4124a22f66ef291508b2fcc28a22e32b9"
+  },
+  "org.envpilot.v3.workbench-docker": {
+    "version": "1.0.0",
+    "content": "72fc3fd996cdbe0a0e5d480f06473af4ab2c0f59ecb1f995e17a4f09ad8b43bf"
+  },
+  "org.envpilot.v3.workbench-http": {
+    "version": "1.0.0",
+    "content": "e0afab293411b18f977da3318d7c0f9952a2a59ae975efed0207d7666f184a4f"
+  },
+  "org.envpilot.v3.workbench-ssh": {
+    "version": "1.0.0",
+    "content": "a211d1adb41cb3b7c08707658b497c4a9e71946573223256652fde0634c20d9f"
   }
 }

@@ -1,0 +1,4 @@
+EPP3
+Ï Š8¸4y}—B ß6ÅğˆS`ü±J³Mb$gÇ±…X
+?h3Gfî?øâØLcn]Å­Eê®#»;h
+~üaix^Äz[‡£Ñg|¤-Œk®ëã¤eYZ{"format":3,"sdkMajor":3,"engine":"nsh-0.10.1","id":"org.envpilot.v3.rust","title":"Rust","version":"1.1.0","summary":"ä»¥ Cargo ç®¡ç†å¼€å‘æ„å»ºä¸ä¼˜åŒ–æ„å»ºã€‚","view":{"kind":"software","profile":"rust","tasks":["run","release","tauri"],"tabs":[{"label":"è¿è¡Œé…ç½®","text":"ç•™ç©ºäºŒè¿›åˆ¶åç§°æ—¶ä½¿ç”¨é¡¹ç›®é»˜è®¤ç›®æ ‡ï¼Œå¤šä¸ªäºŒè¿›åˆ¶ç›®æ ‡å¯æŒ‡å®šå…¶ä¸­ä¸€ä¸ªã€‚"}],"definition":"{\"id\":\"rust\",\"apiVersion\":3,\"version\":\"0.4.0\",\"kind\":\"runtime\",\"name\":\"Rust\",\"description\":\"é€‰æ‹© Rust å·¥å…·é“¾åŠ Cargo ç¼–è¯‘é…ç½®ã€‚\",\"executables\":[\"rustc.exe\",\"rustc\"],\"download\":{\"source\":\"flyenv\",\"layout\":\"rust-toolchain\"},\"bundled\":true}"}}

@@ -1,0 +1,2 @@
+EPP3
+�Ϡ�8�4y}�B �6���S`��J�Mb$gǱ�hh<C0����s���k�9:ѭ/�Pp]`6}�c��ɾ��_�i7�O���(�����iCeZ�{"format":3,"sdkMajor":3,"engine":"nsh-0.10.1","id":"org.envpilot.v3.workbench-ssh","title":"SSH 与转发","version":"1.0.0","summary":"管理地址，打开系统终端。将运行中的应用临时转发。","view":{"kind":"workbench","capability":"ssh","tabs":[{"label":"SSH 主机","text":"管理地址，打开系统终端"},{"label":"内网穿透","text":"将运行中的应用临时转发"}]}}
