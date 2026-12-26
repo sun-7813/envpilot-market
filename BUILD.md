@@ -1,33 +1,13 @@
-# 编译与发布
+# 维护市场
 
-在 Windows x64 上使用 Node.js 22.22.2 或更高版本。仅开发者中心站点依赖 VitePress，桌面和插件包均不包含该站点。
+请先读 [开发](docs/start.md) 和 [发布](docs/release.md)。从根目录执行 `npm ci --prefix v3/sdk --ignore-scripts` 和 `npm test`。文档另用 `npm ci`、`npm run build`。桌面仓库的 `native/scripts/verify-market.ps1 -Plugins <市场绝对路径>\v3\plugins` 使用临时身份测试两代市场和 HTTPS。
 
-```powershell
-npm ci --prefix v3/sdk --ignore-scripts
-npm test
-npm ci
-npm run build
-```
+## 发布身份
 
-`v3/verify.mjs` 重新编译所有 `plugins/*/App.tsx`，检查源码、SDK、规范化声明的摘要与签名域。旧网页、旧签名和旧包已经退役，原发布记录可在历史提交 `9e9ad31` 查阅。禁止使用历史发布密钥签发新版插件。
+GitHub 环境 market-production 仅允许 main 分支。MARKET_SIGNING_KEY 保存 Ed25519 PKCS#8 PEM。生产私钥只在签名步骤通过环境变量注入，不交给插件构建、PR、制品或日志。公钥原始字节的十六进制记录在 v3/publisher.hex 和桌面 native/publisher.hex。维护者必须审核工作流、签名脚本、SDK、上游软件来源和权限变动。限制 main 和 market-v3 的写入权限，不给未审核的代码发布权限。
 
-## 开发与验证
+交接时移交仓库、环境和离线备份的管理权，移除离任成员权限。普通发布无需重新录入密钥。私钥丢失或泄露时暂停发布，协调新信任根、已安装签名历史与缓存迁移，再更新客户端和发布环境。不要直接覆盖公钥或重置代次。仓库迁移需要保持旧下载地址可用或提前更新客户端地址。
 
-使用 Node.js 22.22.2 以上的开发工具，在 v3 目录运行以下命令。桌面运行时无需 Node.js。
+## 故障处理
 
-```powershell
-npm ci --prefix sdk --ignore-scripts
-node verify.mjs
-node sdk/pack.mjs check plugins/http-codes
-```
-
-[review.json](review.json) 固定了编译工具、源码和声明正文的 SHA-256。源码按 UTF-8 和 LF 核对。修改后审查 diff，再执行 `node verify.mjs --record`，同时在桌面仓库重建并复核 `native/catalog.json`。未经审查不要替换记录。SDK 源码来自桌面工程 `native/sdk` 的同名文件。更新时按清单同步六个文件。
-
-[verify.mjs](verify.mjs) 用临时 Ed25519 密钥逐包验证可复现签名、签名域隔离、命名空间和 HTTP 状态码速查的搜索与空结果。临时签名只在内存里生成。使用桌面仓库的 `native/scripts/verify-market.ps1 -Plugins <本目录绝对路径>\plugins` 可以进一步验证真实 HTTPS、离线目录、撤回、损坏和拒绝回退。
-
-## 新一代发布
-
-1. 仅在批准的发布环境中从受保护的文件注入 `ENVPILOT_SIGNING_KEY_V3`。它指向专用 Ed25519 PKCS#8 私钥。对应的 32 字节公钥按小写十六进制写入桌面发布环境的 `ENVPILOT_MARKET_KEY_V3`。
-2. 先完成源码与内容校验，选用高于当前目录的 generation。撤回清单是所有历史撤回的 `content` 摘要数组。运行 `node sdk/pack.mjs market plugins <新空输出目录> <代次> <撤回清单文件>`。
-3. 复核包摘要、内容摘要、发布者与版本。在独立的 `v3/releases/` 下先交付按摘要命名的不可变 `.epp`，验证可读取后最后更新 `index.epm`。记录构建提交、审核人、索引摘要、代次和撤回范围。不可复用已发布版本或删除旧撤回记录。正式发布走单独的发布审批。
-4. 旧包不可直接安装。用户从新目录重新选择并授权，绑定现有安装位置时不迁移旧授权。Maven 需要 Java。HTTP 速查不要求网络权限，可选的目录标题贡献允许单独撤销。
+保留 market-v3 的全部历史、版本记录和已发布文件。首次创建分支后禁止删除重建。失败时检查 Actions 的编译、摘要、版本和签名错误，修复后从最新 main 重跑。包与索引使用同一个 Git 提交，缓存刷新期间可稍后重试。用发布提交中的源 SHA 和工作流输出的代次、索引摘要核对发布记录。不得使用旧版或测试密钥代替正式身份。

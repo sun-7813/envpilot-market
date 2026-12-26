@@ -1,10 +1,7 @@
-import { createHash, sign } from "node:crypto"
 import assert from "node:assert/strict"
 import ts from "typescript"
-
-export const magic=Buffer.from("EPP3\r\n")
-export const directory=Buffer.from("EPM3\r\n")
-export const digest=data=>createHash("sha256").update(data).digest("hex")
+export {magic,directory,digest,seal} from "./seal.mjs"
+const fits=(value,max)=>!value||Buffer.byteLength(value)<=max
 const sdk=new Set(["Lookup","Entry","Software","Tab","Worker","Task","Utility"])
 
 function fields(node,allow,imports) {
@@ -16,7 +13,7 @@ function fields(node,allow,imports) {
     const key=field.name.getText()
     assert(allow.includes(key) && !(key in result),"未知或重复属性 "+key)
     const text=field.initializer.text.trim()
-    assert(text.length>0 && text.length<=1000 && !/[\u0000-\u001f]/.test(text),"属性值无效")
+    assert(text.length>0 && text.length<=1000 && !/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(text) && !/[\u0000-\u001f]/.test(text),"属性值无效")
     result[key]=text
   }
   return result
@@ -41,10 +38,12 @@ export function compile(text) {
   const tag=root.openingElement.tagName.getText()
   assert(["Software","Lookup","Worker","Utility"].includes(tag),"不支持的页面模板")
   const common=["title","id","summary","version"]
-  const meta=fields(root.openingElement,common.concat(tag==="Software"?["profile","tasks"]:tag==="Lookup"?["directoryTitle"]:tag==="Utility"?["capability"]:[]),imports)
+  const meta=fields(root.openingElement,common.concat(tag==="Software"?["profile","tasks","mode","port","release","url","sha256"]:tag==="Lookup"?["directoryTitle"]:tag==="Utility"?["capability"]:[]),imports)
   const {id,title,version,summary}=meta
+  assert(fits(meta.directoryTitle,192) && fits(summary,1000) && fits(title,meta.mode?100:192))
   assert(common.every(k=>!!meta[k]) && /^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*){2,}$/.test(id) &&
     !id.startsWith("ep.") && id.length<=100 && title.length<=64 && /^\d+\.\d+\.\d+$/.test(version),"插件身份或版本无效")
+  assert(version.split(".").every(n=>String(Number(n))===n && Number.isSafeInteger(Number(n))),"版本号必须是规范的三段整数")
   const children=[]
   for (const node of root.children) {
     if (ts.isJsxText(node) && !node.text.trim()) continue
@@ -52,11 +51,13 @@ export function compile(text) {
     assert(ts.isJsxSelfClosingElement(node) && node.tagName.getText()===component,"不支持的子组件")
     const row=fields(node,attrs,imports)
     assert(attrs.every(k=>!!row[k]),"缺少组件属性")
-    children.push(row)
+    assert(fits(row.label,tag==="Lookup"?320:tag==="Software"?90:96))
+    assert(fits(row.action,60)&&fits(row.code,128)&&fits(row.text,tag==="Utility"?1200:3000)&&fits(row.hint,3000))
+    children.push(Object.fromEntries(attrs.map(key=>[key,row[key]])))
   }
   assert(children.length>0 && children.length<=(tag==="Software"?8:2000))
   if(tag==="Worker"||tag==="Utility"){
-    assert(!id.startsWith("org.envpilot.")&&children.length===1,"模板只接受一个任务，不能使用宿主保留身份")
+    assert((!id.startsWith("org.envpilot.") || (tag==="Utility" && /^org\.envpilot\.v3\.tool-[a-z][a-z0-9-]*$/.test(id)))&&children.length===1,"模板只接受一个任务，不能使用宿主保留身份")
     const capability=meta.capability
     if(tag==="Utility")assert(["download","library","git","storage","preview"].includes(capability),"未登记的受控模板")
     const {label,action,text}=children[0]
@@ -66,20 +67,26 @@ export function compile(text) {
   const view=tag==="Software" ?
     {kind:"software",profile:meta.profile,tasks:meta.tasks?.split(/\s+/)??[],tabs:children} :
     {kind:"lookup",directoryTitle:meta.directoryTitle,rows:children}
-  if(tag==="Software") assert(meta.profile && id==="org.envpilot.v3."+meta.profile)
+  if(tag==="Software") {
+    assert(meta.profile && id==="org.envpilot.v3."+meta.profile)
+    const {mode,port,release,url,sha256}=meta
+    if(meta.profile.startsWith("svc-")){
+      assert(/^svc-[a-z][a-z0-9-]{0,39}$/.test(meta.profile) && !meta.tasks)
+      const validName=value=>!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(value) && !value.endsWith(".")
+      assert(validName(meta.profile.slice(4)))
+      assert(["host-port","listen","addr"].includes(mode) && /^[1-9]\d{0,4}$/.test(port) && +port<=65535)
+      view.service={mode,port:+port}
+      if(release || url || sha256){
+        assert(release && validName(release) && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(release))
+        assert(url && !url.includes("/../") && !url.includes("/./") && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/.test(url))
+        assert(sha256 && /^[a-f0-9]{64}$/.test(sha256))
+        view.service.distribution={release,url,sha256}
+      }
+    } else assert(!mode && !port && !release && !url && !sha256,"内置配置不可覆盖")
+  }
   else {
     assert.equal(new Set(children.map(row=>row.code)).size,children.length,"查询键重复")
-    assert(!id.startsWith("org.envpilot.v3.") || id==="org.envpilot.v3.http-codes")
+    assert(!id.startsWith("org.envpilot.v3.") || id==="org.envpilot.v3.http-codes" || /^org\.envpilot\.v3\.lookup-[a-z][a-z0-9-]*$/.test(id))
   }
   return {format:3,sdkMajor:3,engine:"nsh-0.10.1",id,title,version,summary,view}
-}
-
-// Ed25519 over the exact wire payload and an independent domain for each purpose.
-export function seal(body,key,header=magic) {
-  assert(key.asymmetricKeyType==="ed25519" && key.type==="private")
-  const payload=Buffer.from(JSON.stringify(body))
-  assert(payload.length<=1024*1024)
-  const publicKey=Buffer.from(key.export({format:"jwk"}).x,"base64url")
-  const signature=sign(null,Buffer.concat([header,payload]),key)
-  return Buffer.concat([header,publicKey,signature,payload])
 }

@@ -1,0 +1,76 @@
+name: Publish signed plugin market
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: market-v3-production
+  cancel-in-progress: false
+jobs:
+  compile:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sun-7813/envpilot-market'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: npm ci --prefix v3/sdk --ignore-scripts
+      - run: npm test
+      - run: node v3/sdk/pack.mjs review v3/plugins manifests.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: manifests
+          path: manifests.json
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: compile
+    runs-on: ubuntu-latest
+    environment: market-production
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: manifests
+          path: input
+      - name: Read current release without executing its files
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git init -q -b market-v3 output
+          git -C output remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          head=$(git ls-remote origin refs/heads/market-v3)
+          if [ -n "$head" ]; then
+            git -C output fetch --depth=1 origin refs/heads/market-v3
+            git -C output reset --hard FETCH_HEAD
+            test -z "$(find output -type l -print -quit)"
+          else
+            echo 'BOOTSTRAP=--initial' >> "$GITHUB_ENV"
+          fi
+      - name: Verify reviewed digests, sign packages and advance the index
+        env:
+          MARKET_SIGNING_KEY: ${{ secrets.MARKET_SIGNING_KEY }}
+        run: node v3/release.mjs input/manifests.json output/v3/releases "${BOOTSTRAP:-}"
+      - name: Publish immutable files and index in one fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          cd output
+          git add -- v3/releases
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish market from $GITHUB_SHA"
+          gh auth setup-git --hostname github.com
+          git push origin HEAD:refs/heads/market-v3

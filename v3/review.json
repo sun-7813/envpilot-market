@@ -1,11 +1,12 @@
 {
   "format": 3,
   "sdk": {
-    "compile.mjs": "9b9fc6f1c267757ba0bf4fafc953351484eaf606be542fb828f2f476dd784980",
-    "index.d.ts": "d4b9dd3d249ee88a6d4373a86d9a23dc1a88459f8cd4192e5780bcfca65b9aeb",
+    "compile.mjs": "c5e0bf50ea28ed00bcacc30ba05d253ce47ee6c9be940cbbb233faec605a6de6",
+    "index.d.ts": "8f5ddbc14c5a55eb17676684e617effe969de45305b3edac11f19d0c40b29a32",
     "pack.mjs": "6646532ee4de566ad43cffe324ae1ef7c05068a9bb840e47d30fe9e1f572bb3d",
     "package-lock.json": "ccf3b44839500b514635dc9516e65b8d2a2e094b5282e0029984556205422e72",
     "package.json": "15910f9bdd2921c7586a52138ccf20a54a394fc0f773d2f184a7144c65cf3e24",
+    "seal.mjs": "b575b71e139f7549089f80e5bf07772e594e58e304d88b95764b34df49e65369",
     "worker.mjs": "098ee6b5a3c70a394f24d5b401db8d91d6e57a9a0a66e9929071e7d20a3df6e8"
   },
   "packages": [
@@ -44,6 +45,12 @@
       "version": "1.0.0",
       "source": "14f8cb0bcf289e653197fdfce2a8e1e30bee05566fe127d14e8e22dbf8b88855",
       "content": "62ab725ce7060022a9bbdcbc12fbf37aa0c5526164046ff2babbedb746fe3a59"
+    },
+    {
+      "id": "org.envpilot.v3.lookup-ports",
+      "version": "1.0.0",
+      "source": "1464624e8bfe8632ee83337fb43469ab6a621d77216067b35cff0144a9be7519",
+      "content": "b7718b177fcb228c9b53c57a2786e8a725cdf7a8f0e410f05e2a4e9e6149df18"
     },
     {
       "id": "org.envpilot.v3.maven",

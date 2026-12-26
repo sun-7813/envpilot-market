@@ -1,9 +1,10 @@
-# EnvPilot 原生插件目录
+# EnvPilot 插件市场
 
-面向 EnvPilot 0.4.0 及后续支持 v3 的 Windows x64 桌面。15 个插件分别提供 11 种运行时、uv、MinIO、RustFS 和 HTTP 状态码速查。
+桌面首次升级到支持正式市场的版本后，在「插件 → 在线市场」点「同步市场」安装。通过「已安装 → 检查更新」核对新版本和权限。未升级的桌面仍可使用原随附目录。
 
-- [查看原生插件源码](v3/plugins/)
-- [使用 NSH SDK](v3/README.md)
-- [验证与发布](BUILD.md)
+- [创建并提交插件](docs/start.md)
+- [模板与能力边界](docs/plugin-categories.md)
+- [发布、更新和撤回](docs/release.md)
+- [验证及维护](BUILD.md)
 
-桌面自带已审核的声明目录。按需安装并授予权限，首次绑定现有软件时核对目录、版本及关联项目。历史包已从开发分支移除，原发布信息仅作历史核对。生产签名和外部上线独立执行。
+`main` 保存源码、SDK 和审核记录。[market-v3](https://github.com/sun-7813/envpilot-market/tree/market-v3/v3/releases) 保存签名索引和不可变插件包。使用已有模板无需修改桌面或随附目录。

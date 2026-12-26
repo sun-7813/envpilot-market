@@ -1,24 +1,31 @@
-# 编写和检查第一个插件
+# 提交第一个市场插件
 
-从仓库的 `v3` 目录开始。安装编译工具后，先读取已审核的示例。
+在市场仓库根目录使用 Node.js 22.22.2 以上版本。新建功能分支后执行以下命令。
 
-```powershell
-npm ci --prefix sdk --ignore-scripts
-node verify.mjs
-node sdk/pack.mjs check plugins/http-codes
+```sh
+npm ci --prefix v3/sdk --ignore-scripts
+npm run plugin -- lookup sample
 ```
 
-下例声明一个离线表，另存为独立目录中的 `App.tsx`。选择自己的反向域名标识。
+编辑 `v3/plugins/lookup-sample/App.tsx`。替换标题和说明，保留与目录对应的 ID。其他模板可用 `npm run plugin -- tool sample` 或 `npm run plugin -- svc sample` 创建。
 
 ```tsx
 import { Lookup, Entry } from "@envpilot/nsh"
 
-export default <Lookup id="dev.example.status" version="1.0.0" title="状态表"
+export default <Lookup id="org.envpilot.v3.lookup-sample" version="1.0.0" title="状态表"
   summary="查找本地记录的状态含义。">
   <Entry code="200" label="成功" hint="核对响应内容。"/>
 </Lookup>
 ```
 
-用 `node sdk/pack.mjs check <目录>` 查看编译结果。公开包入口只接受声明中的字面量，任意脚本、网页标签、动态导入不能通过编译。桌面提供查询、筛选、空状态、主题和返回行为。
+```sh
+node v3/sdk/pack.mjs check v3/plugins/lookup-sample
+git diff
+npm run review
+npm test
+git diff v3/review.json
+```
 
-本地开发时，使用 `node sdk/pack.mjs dev-key <私钥路径>` 生成一次性开发身份。将密钥留在源码目录之外，用环境变量 `ENVPILOT_SIGNING_KEY_V3` 指向它。运行 `node sdk/pack.mjs pack <目录> <输出.epp>`，在插件页选择文件并核对权限。未签名的文件不会加载。
+检查新文件和摘要，仅提交插件目录及对应审核记录，向 main 发 PR。合并后由 Actions 发布。开发者无需官方私钥和桌面源码。更新时修改原文件并提高版本号，保持 ID 不变。
+
+本机试用速查或工具时，另复制一份，改成自己的反向域名 ID（例如 dev.example.sample）。使用 `node v3/sdk/pack.mjs dev-key <仓库外新文件>` 生成开发身份，把路径设为 ENVPILOT_SIGNING_KEY_V3，执行 `node v3/sdk/pack.mjs pack <目录> <新文件.epp>` 后从桌面选择文件。开发者签名不能授予官方软件权限。

@@ -1,0 +1,51 @@
+{
+  "bun": [
+    "dev",
+    "start",
+    "script",
+    "file"
+  ],
+  "erlang": [],
+  "flutter": [
+    "build-web",
+    "doctor"
+  ],
+  "go": [
+    "run"
+  ],
+  "java": [
+    "jar",
+    "source",
+    "class"
+  ],
+  "maven": [
+    "package",
+    "test",
+    "verify"
+  ],
+  "miniconda": [],
+  "minio": [],
+  "node": [
+    "dev",
+    "start",
+    "script"
+  ],
+  "php": [
+    "serve",
+    "script"
+  ],
+  "python": [
+    "fastapi",
+    "script",
+    "flask",
+    "django",
+    "celery"
+  ],
+  "rust": [
+    "run",
+    "release",
+    "tauri"
+  ],
+  "rustfs": [],
+  "uv": []
+}
