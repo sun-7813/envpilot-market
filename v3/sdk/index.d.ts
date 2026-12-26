@@ -2,7 +2,8 @@
 export interface Panel { label:string, text:string }
 type Identity={ id:string, title:string, version:string, summary:string }
 export declare function Software(props:Identity & {
-  profile:string, tasks?:string, children?:unknown
+  profile:string, tasks?:string, children?:unknown,
+  mode?:"host-port"|"listen"|"addr",port?:string,release?:string,url?:string,sha256?:string
 }):unknown
 export declare function Tab(props:Panel):unknown
 export declare function Lookup(props:Identity & {

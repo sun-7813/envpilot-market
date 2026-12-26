@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
-    "test": "node v3/verify.mjs"
+    "plugin": "node v3/create.mjs",
+    "review": "node v3/verify.mjs --record",
+    "test": "node v3/verify.mjs && node --test v3/release.test.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4",
